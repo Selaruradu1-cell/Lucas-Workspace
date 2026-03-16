@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#d41f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LAF Workspace">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI">
+<title>Luca's Art Film — Workspace v23</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;--b2:#0d0d0d;--b3:#141414;--b4:#1a1a1a;--b5:#222;
+  --red:#d41f1f;--red2:#ff2828;--red3:#a01515;--red-glow:rgba(212,31,31,0.25);
+  --white:#fff;--grey:#9a9a9a;--grey2:#555;--grey3:#333;
+  --green:#16a34a;--green2:#22c55e;--orange:#ea7c0a;--blue:#2563eb;--purple:#9333ea;--cyan:#06b6d4;--pink:#be185d;--amber:#d97706;
+  --border:#252525;--shadow:rgba(212,31,31,0.25);
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--b2);}
+::-webkit-scrollbar-thumb{background:var(--grey3);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--grey2);}
+::selection{background:var(--red);color:var(--white);}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;}
+
+/* ═══════ AUTH ═══════ */
+#splash{flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(212,31,31,0.18) 0%,transparent 70%),var(--black);padding:24px;}
+.splash-logo{text-align:center;margin-bottom:48px;animation:fadeUp 0.8s var(--ease);}
+.logo-mark{display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;}
+.logo-dot{width:14px;height:14px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;line-height:1;}
+.logo-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--grey);margin-top:6px;}
+.auth-card{width:100%;max-width:400px;background:var(--b3);border:1px solid var(--border);animation:fadeUp 0.8s var(--ease) 0.15s both;}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;}
+.auth-tab{background:none;border:none;border-bottom:2px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);padding:14px;cursor:pointer;transition:all 0.25s var(--ease);}
+.auth-tab.active{color:var(--white);border-bottom-color:var(--red);}
+.auth-form{padding:24px;}
+.auth-title{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;}
+.auth-subtitle{font-size:0.8rem;color:var(--grey);margin-bottom:20px;line-height:1.4;}
+.fgroup{margin-bottom:14px;}
+.flabel{display:block;font-size:0.67rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px;}
+.finput{width:100%;background:var(--black);border:1px solid var(--border);padding:11px 14px;font-family:'Barlow',sans-serif;font-size:0.88rem;color:var(--white);outline:none;transition:border-color 0.25s var(--ease);-webkit-appearance:none;border-radius:0;}
+.finput:focus{border-color:var(--red);box-shadow:0 0 0 1px rgba(212,31,31,0.15);}
+.finput::placeholder{color:var(--grey2);}
+.finput-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-primary{width:100%;background:var(--red);color:var(--white);border:none;padding:13px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.25s var(--ease);margin-top:4px;}
+.btn-primary:hover{background:var(--red2);box-shadow:0 0 28px var(--shadow);}
+.btn-primary:active{transform:scale(0.98);}
+.auth-footer{font-size:0.76rem;color:var(--grey2);text-align:center;margin-top:14px;line-height:1.5;}
+.auth-footer a{color:var(--red);cursor:pointer;}
+
+/* ═══════ OTP ═══════ */
+#otp-screen{flex-direction:column;align-items:center;justify-content:center;background:var(--black);padding:24px;}
+.otp-box{width:100%;max-width:380px;background:var(--b3);border:1px solid var(--border);padding:28px;animation:fadeUp 0.5s var(--ease);}
+.otp-title{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+.otp-sub{font-size:0.82rem;color:var(--grey);margin-bottom:24px;line-height:1.5;}
+.otp-digits{display:flex;gap:10px;justify-content:center;margin-bottom:20px;}
+.otp-digit{width:48px;height:56px;background:var(--black);border:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);text-align:center;outline:none;transition:border-color 0.2s;}
+.otp-digit:focus{border-color:var(--red);}
+.otp-note{font-size:0.75rem;color:var(--grey2);text-align:center;margin-top:10px;}
+.otp-note a{color:var(--red);cursor:pointer;}
+.btn-back{background:none;border:none;color:var(--grey);font-size:0.8rem;cursor:pointer;margin-top:14px;display:block;width:100%;text-align:center;letter-spacing:0.1em;font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;}
+
+/* ═══════ APP LAYOUT ═══════ */
+#app-screen{flex-direction:column;}
+.app-body{display:flex;flex:1;overflow:hidden;height:calc(100vh - 50px);}
+
+/* ═══════ TOPBAR ═══════ */
+.topbar{background:var(--b2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:50px;position:sticky;top:0;z-index:100;flex-shrink:0;gap:12px;}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.tb-brand{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px;flex-shrink:0;cursor:default;}
+.tb-dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+.tb-red{color:var(--red);}
+/* Search bar */
+.tb-search{position:relative;flex:1;max-width:320px;}
+.tb-search input{width:100%;background:var(--b4);border:1px solid var(--border);padding:7px 12px 7px 32px;font-family:'Barlow',sans-serif;font-size:0.8rem;color:var(--white);outline:none;transition:all 0.25s var(--ease);border-radius:0;}
+.tb-search input:focus{border-color:var(--red);background:var(--b3);}
+.tb-search input::placeholder{color:var(--grey3);}
+.tb-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:0.8rem;color:var(--grey3);pointer-events:none;}
+.tb-search-results{position:absolute;top:100%;left:0;right:0;background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--red);max-height:300px;overflow-y:auto;display:none;z-index:200;box-shadow:0 12px 32px rgba(0,0,0,0.6);}
+.tb-search-results.open{display:block;}
+.sr-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);transition:background 0.15s;display:flex;align-items:center;gap:10px;}
+.sr-item:hover{background:var(--b4);}
+.sr-item:last-child{border-bottom:none;}
+.sr-type{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:2px 7px;flex-shrink:0;}
+.sr-type.task{background:rgba(212,31,31,0.12);color:var(--red);}
+.sr-type.project{background:rgba(37,99,235,0.12);color:var(--blue);}
+.sr-type.finance{background:rgba(22,163,74,0.12);color:var(--green);}
+.sr-name{font-size:0.82rem;font-weight:500;flex:1;}
+.sr-sub{font-size:0.68rem;color:var(--grey2);}
+.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tb-clock{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--red);letter-spacing:0.03em;}
+.tb-user{display:flex;align-items:center;gap:7px;background:var(--b3);border:1px solid var(--border);padding:4px 10px 4px 4px;cursor:pointer;transition:border-color 0.2s;}
+.tb-user:hover{border-color:var(--red);}
+.tb-av{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:900;color:white;flex-shrink:0;}
+.tb-uname{font-size:0.78rem;font-weight:600;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btn-icon{background:none;border:1px solid var(--border);color:var(--grey);padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.btn-icon:hover{border-color:var(--red);color:var(--white);}
+.sn-toggle-btn{font-size:1rem;padding:6px 12px;display:none;}
+
+/* ═══════ SIDENAV ═══════ */
+.sidenav{width:200px;background:var(--b2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;transition:width 0.25s var(--ease);}
+.sidenav.collapsed{width:52px;}
+.sn-section{padding:8px 6px 4px;}
+.sn-label{font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey3);padding:4px 8px 6px;white-space:nowrap;overflow:hidden;transition:opacity 0.2s;}
+.sidenav.collapsed .sn-label{opacity:0;}
+.sn-item{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;border-left:2px solid transparent;color:var(--grey);padding:8px 10px;font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.15s var(--ease);text-decoration:none;white-space:nowrap;text-align:left;}
+.sn-item:hover{background:var(--b3);color:var(--white);border-left-color:var(--grey3);}
+.sn-item.active{background:rgba(212,31,31,0.08);color:var(--white);border-left-color:var(--red);}
+.sn-link{color:var(--grey);}
+.sni{font-size:1rem;flex-shrink:0;width:20px;text-align:center;}
+.sn-txt{overflow:hidden;text-overflow:ellipsis;transition:opacity 0.2s;}
+.sidenav.collapsed .sn-txt{display:none;}
+.sn-divider{height:1px;background:var(--border);margin:6px 10px;}
+.sn-bottom{margin-top:auto;border-top:1px solid var(--border);padding:10px 6px;}
+.sn-session{text-align:center;padding:8px 0 10px;}
+.sn-sess-time{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--red);letter-spacing:0.03em;}
+.sn-sess-lbl{font-size:0.58rem;color:var(--grey2);text-transform:uppercase;letter-spacing:0.12em;margin-top:2px;}
+.sidenav.collapsed .sn-session{display:none;}
+.sn-user{display:flex;align-items:center;gap:8px;padding:8px 6px;cursor:pointer;border:1px solid var(--border);background:var(--b3);margin-bottom:6px;transition:border-color 0.2s;}
+.sn-user:hover{border-color:var(--red);}
+.sn-av{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:900;color:white;flex-shrink:0;}
+.sn-uinfo{flex:1;min-width:0;overflow:hidden;}
+.sn-uname{font-size:0.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sn-urole{font-size:0.62rem;color:var(--grey2);text-transform:uppercase;letter-spacing:0.08em;}
+.sn-cfg{background:none;border:none;color:var(--grey);cursor:pointer;font-size:0.8rem;flex-shrink:0;}
+.sidenav.collapsed .sn-uinfo,.sidenav.collapsed .sn-cfg{display:none;}
+.sidenav.collapsed .sn-user{justify-content:center;padding:8px 4px;}
+
+/* ═══════ MAIN ═══════ */
+.main-area{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.content{flex:1;overflow-y:auto;}
+.content-inner{max-width:1100px;margin:0 auto;padding:20px;}
+
+/* ═══════ SHARED UI ═══════ */
+.stitle{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey2);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.stitle em{font-style:normal;color:var(--white);}
+input[type=text],input[type=time],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{background:var(--black);border:1px solid var(--border);padding:9px 11px;font-family:'Barlow',sans-serif;font-size:0.82rem;color:var(--white);outline:none;transition:border-color 0.2s var(--ease);-webkit-appearance:none;border-radius:0;}
+input:focus,select:focus,textarea:focus{border-color:var(--red);}
+input::placeholder,textarea::placeholder{color:var(--grey2);}
+select option{background:var(--b3);}
+.add-form{background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--red);padding:16px;margin-bottom:20px;}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.form-row:last-child{margin-bottom:0;}
+.f-name{flex:1;min-width:140px;}
+.f-proj{width:130px;}
+.f-time{width:95px;}
+.f-cat{width:120px;}
+textarea.f-note{width:100%;resize:none;height:42px;font-size:0.78rem;}
+.btn-add{background:var(--red);color:var(--white);border:none;padding:9px 18px;font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s var(--ease);white-space:nowrap;flex-shrink:0;}
+.btn-add:hover{background:var(--red2);box-shadow:0 0 16px var(--red-glow);}
+.btn-add:active{transform:scale(0.97);}
+.two-col{display:grid;grid-template-columns:1fr 272px;gap:20px;}
+
+/* ═══════ DASHBOARD / ANALYTICS ═══════ */
+.dash-hero{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:24px;}
+.dash-card{background:var(--b3);border:1px solid var(--border);padding:18px;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.dash-card:hover{border-color:var(--grey3);}
+.dash-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.dash-card.c-red::before{background:var(--red);}
+.dash-card.c-green::before{background:var(--green);}
+.dash-card.c-blue::before{background:var(--blue);}
+.dash-card.c-orange::before{background:var(--orange);}
+.dash-card.c-purple::before{background:var(--purple);}
+.dc-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px;}
+.dc-val{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;line-height:1;}
+.dc-sub{font-size:0.7rem;color:var(--grey2);margin-top:4px;}
+.dc-icon-bg{position:absolute;right:12px;bottom:8px;font-size:2rem;opacity:0.06;}
+.dash-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.chart-box{background:var(--b3);border:1px solid var(--border);padding:18px;}
+.chart-title{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey2);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.chart-canvas{position:relative;height:180px;}
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100%;padding-top:10px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;min-height:2px;transition:height 0.6s var(--ease);border-radius:1px 1px 0 0;}
+.bar-lbl{font-size:0.58rem;color:var(--grey2);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.06em;}
+.bar-val{font-size:0.6rem;color:var(--grey);font-family:'Barlow Condensed',sans-serif;font-weight:700;}
+/* Donut */
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:24px;height:100%;}
+.donut-svg{width:140px;height:140px;}
+.donut-legend{display:flex;flex-direction:column;gap:6px;}
+.donut-leg-item{display:flex;align-items:center;gap:8px;font-size:0.75rem;}
+.donut-leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.donut-leg-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--white);}
+.donut-leg-lbl{color:var(--grey2);font-size:0.68rem;}
+/* Activity feed */
+.activity-feed{background:var(--b3);border:1px solid var(--border);margin-bottom:24px;}
+.activity-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.activity-header .stitle{margin:0;padding:0;border:none;}
+.af-item{padding:10px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;transition:background 0.15s;font-size:0.82rem;}
+.af-item:last-child{border-bottom:none;}
+.af-item:hover{background:var(--b4);}
+.af-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
+.af-body{flex:1;min-width:0;}
+.af-text{color:var(--grey);line-height:1.4;}
+.af-text strong{color:var(--white);font-weight:600;}
+.af-time{font-size:0.65rem;color:var(--grey3);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.06em;margin-top:2px;}
+
+/* ═══════ TASKS ═══════ */
+.task{background:var(--b3);border:1px solid var(--border);border-left:3px solid var(--grey2);padding:12px 13px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s var(--ease);}
+.task.c-shoot{border-left-color:#d41f1f;}.task.c-edit{border-left-color:#16a34a;}.task.c-client{border-left-color:#ea7c0a;}.task.c-music{border-left-color:#9333ea;}.task.c-admin{border-left-color:#2563eb;}.task.c-activare{border-left-color:#06b6d4;}.task.c-other{border-left-color:#555;}
+.task.s-active{border-color:rgba(212,31,31,0.5);background:rgba(212,31,31,0.05);animation:tglow 2s infinite;}
+.task.s-soon{border-color:rgba(234,124,10,0.4);background:rgba(234,124,10,0.03);}
+.task.s-overdue{border-color:rgba(212,31,31,0.7);background:rgba(212,31,31,0.07);}
+.task.s-done{opacity:0.38;}
+.task.s-done .t-name{text-decoration:line-through;}
+.status-btn{display:inline-flex;align-items:center;gap:4px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;transition:all 0.15s;flex-shrink:0;}
+.status-btn.undone{background:var(--b5);color:var(--grey);border:1px solid var(--grey3);}
+.status-btn.undone:hover{border-color:var(--orange);color:var(--orange);}
+.status-btn.inprogress{background:rgba(234,124,10,0.12);color:var(--orange);border:1px solid rgba(234,124,10,0.5);}
+.status-btn.inprogress:hover{border-color:var(--green);color:var(--green);}
+.status-btn.done{background:rgba(22,163,74,0.12);color:var(--green);border:1px solid rgba(22,163,74,0.5);}
+.status-btn.done:hover{border-color:var(--grey3);color:var(--grey);}
+.t-assigned{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.3);padding:1px 7px;}
+.t-assigned.me{color:var(--orange);background:rgba(234,124,10,0.1);border-color:rgba(234,124,10,0.3);}
+.btn-assign-task{background:none;border:none;cursor:pointer;color:var(--grey3);font-size:0.78rem;padding:3px 5px;transition:color 0.2s;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.06em;}
+.btn-assign-task:hover{color:var(--blue);}
+@keyframes tglow{0%,100%{box-shadow:none}50%{box-shadow:0 0 14px rgba(212,31,31,0.2)}}
+.t-body{flex:1;min-width:0;}
+.t-badge{font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;display:flex;align-items:center;gap:4px;margin-bottom:3px;}
+.t-badge.active{color:var(--red);}.t-badge.overdue{color:var(--red2);}
+.adot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+.t-name{font-size:0.88rem;font-weight:600;line-height:1.3;margin-bottom:4px;}
+.t-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.t-time{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;color:var(--grey);letter-spacing:0.04em;}
+.t-time.act{color:var(--red);font-weight:700;}.t-time.soon{color:var(--orange);font-weight:700;}.t-time.over{color:var(--red2);font-weight:700;}
+.t-proj{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:600;color:var(--blue);background:rgba(37,99,235,0.08);padding:1px 7px;letter-spacing:0.06em;}
+.cpill{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:1px 8px;}
+.cpill.c-shoot{background:rgba(212,31,31,0.1);color:var(--red);}.cpill.c-edit{background:rgba(22,163,74,0.1);color:var(--green);}.cpill.c-client{background:rgba(234,124,10,0.1);color:var(--orange);}.cpill.c-music{background:rgba(147,51,234,0.1);color:var(--purple);}.cpill.c-admin{background:rgba(37,99,235,0.1);color:var(--blue);}.cpill.c-activare{background:rgba(6,182,212,0.1);color:var(--cyan);}.cpill.c-other{background:var(--b5);color:var(--grey);}
+.t-del{background:none;border:none;color:var(--grey3);cursor:pointer;font-size:0.75rem;padding:2px 4px;transition:color 0.2s;}
+.t-del:hover{color:var(--red);}
+.t-note{font-size:0.75rem;color:var(--grey2);line-height:1.4;margin-top:4px;padding:4px 0 0;border-top:1px solid var(--border);font-style:italic;}
+.t-timer{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.04em;padding:1px 7px;}
+.t-timer{color:var(--green);background:rgba(22,163,74,0.1);}
+.t-timer.ov{color:var(--red2);background:rgba(255,40,40,0.1);}
+.t-timer.cd{color:var(--cyan);background:rgba(6,182,212,0.1);}
+.now-bar{display:flex;align-items:center;gap:8px;margin:10px 0;}
+.now-line{flex:1;height:1px;background:var(--red);}
+.now-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:800;color:var(--red);letter-spacing:0.1em;white-space:nowrap;}
+.ov-count{font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:800;color:var(--red2);letter-spacing:0.12em;text-transform:uppercase;background:rgba(255,40,40,0.1);padding:2px 8px;animation:blink 2s infinite;}
+.empty-state{text-align:center;padding:40px 20px;color:var(--grey2);}
+.empty-icon{font-size:2rem;display:block;margin-bottom:10px;}
+
+/* Sidebar cards */
+.scard{background:var(--b3);border:1px solid var(--border);padding:14px;margin-bottom:14px;}
+.next-name{font-size:1rem;font-weight:700;margin-bottom:3px;}
+.next-proj{font-size:0.72rem;color:var(--blue);}
+.next-sub{font-size:0.72rem;color:var(--grey);margin-bottom:8px;}
+.cdown-big{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;color:var(--cyan);letter-spacing:0.02em;}
+.cdown-big.soon{color:var(--orange);animation:blink 1s infinite;}
+.no-next{font-size:0.82rem;color:var(--grey2);text-align:center;padding:10px 0;}
+.elapsed{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;color:var(--red);}
+.elapsed-sub{font-size:0.75rem;color:var(--grey);}
+.pbar-bg{height:6px;background:var(--b5);margin:10px 0 8px;overflow:hidden;}
+.pbar-fill{height:100%;background:var(--red);transition:width 0.5s var(--ease);}
+.pbar-lbl{display:flex;justify-content:space-between;font-size:0.65rem;color:var(--grey2);margin-bottom:10px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.stat{text-align:center;padding:6px 0;}
+.sn{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;}
+.sl{font-size:0.55rem;color:var(--grey2);text-transform:uppercase;letter-spacing:0.1em;}
+
+/* ═══════ FINANCE ═══════ */
+.fin-summary{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:24px;}
+.fin-card{background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--grey3);padding:16px;position:relative;}
+.fin-card.income{border-top-color:var(--green);}
+.fin-card.expense{border-top-color:var(--red);}
+.fin-card.profit{border-top-color:var(--blue);}
+.fin-card.pending{border-top-color:var(--orange);}
+.fin-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px;}
+.fin-val{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;line-height:1;}
+.fin-val.pos{color:var(--green);}
+.fin-val.neg{color:var(--red);}
+.fin-val.warn{color:var(--orange);}
+.fin-sub{font-size:0.68rem;color:var(--grey2);margin-top:4px;}
+.fin-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.fin-table th{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey2);text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);background:var(--b3);}
+.fin-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:0.82rem;vertical-align:middle;}
+.fin-table tr:hover td{background:var(--b4);}
+.fin-type{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;display:inline-block;}
+.fin-type.income{background:rgba(22,163,74,0.12);color:var(--green);}
+.fin-type.expense{background:rgba(212,31,31,0.12);color:var(--red);}
+.fin-amount{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;}
+.fin-amount.pos{color:var(--green);}
+.fin-amount.neg{color:var(--red);}
+.fin-status-pill{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border:none;cursor:pointer;}
+.fin-status-pill.paid{background:rgba(22,163,74,0.12);color:var(--green);}
+.fin-status-pill.pending{background:rgba(234,124,10,0.12);color:var(--orange);}
+.fin-status-pill.overdue{background:rgba(212,31,31,0.12);color:var(--red);}
+.fin-del{background:none;border:none;cursor:pointer;color:var(--grey3);font-size:0.75rem;padding:2px 4px;}
+.fin-del:hover{color:var(--red);}
+
+/* ═══════ TIMELINE ═══════ */
+.timeline-container{position:relative;overflow-x:auto;margin-bottom:24px;}
+.timeline-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.timeline-controls{display:flex;gap:8px;}
+.tl-btn{background:var(--b4);border:1px solid var(--border);color:var(--grey);padding:6px 14px;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.tl-btn:hover,.tl-btn.active{border-color:var(--red);color:var(--white);}
+.timeline-grid{display:grid;gap:0;min-width:800px;}
+.tl-months{display:flex;border-bottom:2px solid var(--border);}
+.tl-month{flex:1;padding:8px 6px;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey2);text-align:center;border-right:1px solid var(--border);}
+.tl-month.current{color:var(--red);border-bottom:2px solid var(--red);margin-bottom:-2px;}
+.tl-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border);min-height:38px;}
+.tl-row:hover{background:var(--b4);}
+.tl-row-label{width:180px;flex-shrink:0;padding:8px 12px;font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:8px;border-right:1px solid var(--border);}
+.tl-row-label .tl-client{font-size:0.65rem;color:var(--grey2);font-weight:400;}
+.tl-row-bars{flex:1;display:flex;position:relative;}
+.tl-cell{flex:1;border-right:1px solid var(--border);position:relative;}
+.tl-bar{position:absolute;top:6px;bottom:6px;border-radius:2px;min-width:4px;z-index:2;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.04em;color:rgba(255,255,255,0.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px;cursor:default;transition:opacity 0.2s;}
+.tl-bar:hover{opacity:0.85;}
+.tl-today-line{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3;pointer-events:none;}
+
+/* ═══════ PROJECTS ═══════ */
+.proj-card{background:var(--b3);border:1px solid var(--border);margin-bottom:12px;overflow:hidden;transition:border-color 0.2s;}
+.proj-card:hover{border-color:var(--grey3);}
+.proj-card.inactive{opacity:0.5;}
+.proj-card.expanded .proj-card-body{display:block;}
+.proj-card-header{padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background 0.15s;}
+.proj-card-header:hover{background:var(--b4);}
+.proj-info{flex:1;min-width:0;}
+.proj-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;}
+.proj-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px;}
+.proj-client{font-size:0.72rem;color:var(--grey);}
+.proj-deadline{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;color:var(--orange);letter-spacing:0.06em;}
+.proj-deadline.expired{color:var(--red2);animation:blink 2s infinite;}
+.proj-status{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;}
+.proj-status.on{color:var(--green);}
+.proj-status.off{color:var(--grey3);}
+.proj-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.btn-toggle{background:var(--b4);border:1px solid var(--border);color:var(--grey);padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.15s;}
+.btn-toggle:hover{border-color:var(--red);color:var(--white);}
+.btn-toggle.on{background:rgba(22,163,74,0.12);border-color:rgba(22,163,74,0.3);color:var(--green);}
+.btn-del-proj{background:none;border:1px solid var(--border);color:var(--grey3);cursor:pointer;font-size:0.75rem;padding:4px 8px;transition:all 0.15s;}
+.btn-del-proj:hover{border-color:var(--red);color:var(--red);}
+.proj-card-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border);}
+.proj-section-title{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey2);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px;}
+.proj-note{font-size:0.78rem;color:var(--grey);line-height:1.5;padding:8px 10px;background:var(--b4);border-left:2px solid var(--grey3);}
+.proj-members{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.member-chip{display:flex;align-items:center;gap:6px;background:var(--b4);border:1px solid var(--border);padding:4px 10px;font-size:0.75rem;}
+.member-chip .mc-av{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:900;color:#fff;flex-shrink:0;}
+.member-chip .mc-name{font-weight:600;}.member-chip .mc-role{color:var(--grey2);font-size:0.68rem;}
+.member-chip .mc-del{background:none;border:none;cursor:pointer;color:var(--grey3);font-size:0.7rem;margin-left:4px;padding:0 2px;}
+.member-chip .mc-del:hover{color:var(--red);}
+.add-member-row{display:flex;gap:6px;margin-bottom:14px;}
+.add-member-row input{flex:1;}
+.btn-add-sm{background:var(--red);border:none;color:#fff;padding:6px 14px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
+.ptask{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--b4);border:1px solid var(--border);border-left:2px solid var(--grey3);margin-bottom:5px;transition:background 0.15s;}
+.ptask:hover{background:rgba(255,255,255,0.02);}
+.ptask.done-task{opacity:0.45;border-left-color:var(--green);}
+.ptask.inprogress-task{border-left-color:var(--orange);}
+.ptask.overdue-task{border-left-color:var(--red);background:rgba(212,31,31,0.06);}
+.ptask-name{flex:1;font-size:0.82rem;font-weight:500;}
+.ptask-name.done-text{text-decoration:line-through;}
+.ptask-tag{font-size:0.62rem;background:rgba(37,99,235,0.12);color:var(--blue);border:1px solid rgba(37,99,235,0.3);padding:1px 7px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.06em;white-space:nowrap;}
+.ptask-status{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border:none;cursor:pointer;flex-shrink:0;}
+.ptask-status.undone{background:var(--b5);color:var(--grey);}.ptask-status.inprogress{background:rgba(234,124,10,0.15);color:var(--orange);}.ptask-status.done{background:rgba(22,163,74,0.12);color:var(--green);}
+.ptask-del{background:none;border:none;cursor:pointer;color:var(--grey3);font-size:0.75rem;padding:2px 4px;flex-shrink:0;}
+.ptask-del:hover{color:var(--red);}
+.add-ptask-row{display:flex;gap:6px;margin-top:8px;}
+.add-ptask-row input{flex:1;}
+.add-ptask-row select{max-width:130px;}
+.proj-empty{text-align:center;padding:32px;color:var(--grey2);}
+.proj-empty-icon{font-size:1.5rem;display:block;margin-bottom:8px;}
+
+/* Member Picker (project creation) */
+.mp-section{margin-top:10px;border-top:1px solid var(--border);padding-top:12px;}
+.mp-label{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey2);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.mp-label .mp-count{background:var(--red);color:#fff;font-size:0.55rem;padding:1px 6px;border-radius:1px;min-width:16px;text-align:center;}
+.mp-selected{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:28px;}
+.mp-chip{display:flex;align-items:center;gap:5px;background:rgba(212,31,31,0.08);border:1px solid rgba(212,31,31,0.25);padding:4px 8px 4px 4px;font-size:0.75rem;animation:fadeUp 0.2s var(--ease);}
+.mp-chip .mp-av{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:900;color:#fff;flex-shrink:0;}
+.mp-chip .mp-chip-name{font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mp-chip .mp-chip-role{font-size:0.62rem;color:var(--grey2);}
+.mp-chip .mp-chip-del{background:none;border:none;cursor:pointer;color:var(--grey3);font-size:0.65rem;padding:0 2px;margin-left:2px;transition:color 0.15s;}
+.mp-chip .mp-chip-del:hover{color:var(--red);}
+.mp-chip.mp-invite{border-color:rgba(37,99,235,0.3);background:rgba(37,99,235,0.06);}
+.mp-chip.mp-invite .mp-chip-name{color:var(--blue);}
+.mp-add-row{display:flex;gap:6px;margin-bottom:8px;}
+.mp-add-row input,.mp-add-row select{font-size:0.8rem;padding:7px 10px;}
+.mp-add-row input{flex:1;min-width:0;}
+.mp-add-row select{width:auto;min-width:90px;}
+.mp-add-btn{background:var(--red);border:none;color:#fff;padding:7px 14px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.mp-add-btn:hover{background:var(--red2);}
+.mp-known{margin-top:8px;}
+.mp-known-title{font-size:0.58rem;color:var(--grey3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;}
+.mp-known-list{display:flex;flex-wrap:wrap;gap:5px;}
+.mp-known-btn{display:flex;align-items:center;gap:5px;background:var(--b4);border:1px solid var(--border);padding:4px 10px;font-size:0.75rem;cursor:pointer;transition:all 0.15s;font-family:'Barlow',sans-serif;color:var(--grey);}
+.mp-known-btn:hover{border-color:var(--red);color:var(--white);background:rgba(212,31,31,0.06);}
+.mp-known-btn.selected{border-color:var(--green);color:var(--green);background:rgba(22,163,74,0.06);}
+.mp-known-btn .mp-k-av{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;font-weight:900;color:#fff;flex-shrink:0;}
+.mp-invite-row{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+.mp-invite-row input{flex:1;min-width:0;font-size:0.8rem;padding:7px 10px;}
+.mp-invite-btn{background:var(--blue);border:none;color:#fff;padding:7px 14px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.mp-invite-btn:hover{background:#3b82f6;}
+
+/* ═══════ MY TASKS ═══════ */
+.mytask-proj-group{margin-bottom:20px;}
+.mytask-proj-header{font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;padding:7px 12px;background:var(--b3);border-left:3px solid var(--red);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;}
+.mytask-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--b4);border:1px solid var(--border);border-left:2px solid var(--grey3);margin-bottom:4px;}
+.mytask-item.done-task{opacity:0.45;border-left-color:var(--green);}
+.mytask-item.inprogress-task{border-left-color:var(--orange);}
+.mytask-name{flex:1;font-size:0.84rem;font-weight:500;}
+.mytask-name.done-text{text-decoration:line-through;}
+
+/* ═══════ TEAM ═══════ */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.mc{background:var(--b3);border:1px solid var(--border);border-top:3px solid var(--grey3);overflow:hidden;}
+.mc-head{display:flex;align-items:center;gap:12px;padding:16px 14px 10px;}
+.mc-av{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:900;color:white;flex-shrink:0;}
+.mc-name{font-family:'Barlow Condensed',sans-serif;font-size:0.88rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;}
+.mc-role{font-size:0.68rem;color:var(--grey2);margin-top:1px;}
+.mc-bar-bg{height:3px;background:var(--b5);margin:0 14px 8px;}
+.mc-bar{height:100%;transition:width 0.5s var(--ease);}
+.mt{display:flex;align-items:center;justify-content:space-between;padding:5px 14px;border-bottom:1px solid var(--border);font-size:0.78rem;}
+.mt:last-child{border-bottom:none;}
+.mt .mt-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--grey);}
+.mt .mt-t{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;color:var(--grey3);flex-shrink:0;margin-left:8px;}
+.mt.done .mt-n{text-decoration:line-through;opacity:0.5;}
+.mt.act .mt-n{color:var(--red);}
+.mt.ov .mt-n{color:var(--red2);}
+.mc-empty{font-size:0.78rem;color:var(--grey2);padding:8px 14px;text-align:center;font-style:italic;}
+
+/* ═══════ DOCUMENTS ═══════ */
+.sn-doc-btn{color:var(--white) !important;}
+.doc-modal-overlay{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,0.92);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
+.doc-modal-box{background:var(--b3);border:1px solid var(--border);border-top:3px solid var(--red);width:100%;max-width:760px;margin:auto;max-height:92vh;display:flex;flex-direction:column;}
+.doc-modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.doc-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;}
+.doc-modal-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--b4);flex-shrink:0;}
+.doc-meta-field label{font-size:0.58rem;color:var(--grey2);letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.doc-meta-field input,.doc-meta-field select{width:100%;}
+.doc-number-display{font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;color:var(--grey2);letter-spacing:0.08em;}
+.doc-body{padding:16px 20px;flex:1;overflow-y:auto;min-height:0;}
+.doc-body textarea{width:100%;background:var(--black);border:1px solid var(--border);padding:14px;font-family:'Courier New',monospace;font-size:0.8rem;color:var(--white);outline:none;height:100%;min-height:480px;resize:none;line-height:1.65;}
+.doc-body textarea:focus{border-color:var(--red);}
+.doc-footer{display:flex;gap:10px;padding:12px 20px;border-top:1px solid var(--border);justify-content:flex-end;flex-shrink:0;background:var(--b4);}
+.btn-doc-print{background:var(--red);border:none;color:#fff;padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.btn-doc-save{background:var(--b5);border:1px solid var(--border);color:var(--white);padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.btn-doc-save:hover{border-color:var(--red);}
+.doc-drive-note{font-size:0.72rem;color:var(--grey2);align-self:center;flex:1;}
+
+/* ═══════ DRIVE ═══════ */
+.dsb{background:var(--b3);border:1px solid var(--border);border-left:3px solid var(--red);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.dsb-time{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:900;color:var(--red);letter-spacing:0.02em;line-height:1;}
+.dsb-stats{display:flex;gap:16px;}
+.dsb-stat{text-align:center;}
+.dsb-n{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;color:var(--white);line-height:1;}
+.dsb-l{font-size:0.6rem;color:var(--grey2);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:28px;}
+.drive-card{background:var(--b3);border:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:12px;transition:border-color 0.2s;}
+.drive-card:hover{border-color:var(--grey3);}
+.dc-header{display:flex;align-items:center;gap:12px;}
+.dc-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.dc-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;}
+.dc-sub{font-size:0.68rem;color:var(--grey2);margin-top:2px;}
+.dc-desc{font-size:0.78rem;color:var(--grey);line-height:1.5;}
+.dc-url{font-size:0.7rem;color:var(--grey2);font-family:'Barlow Condensed',sans-serif;word-break:break-all;background:var(--b4);padding:5px 8px;border:1px solid var(--border);}
+.btn-drive-open{background:var(--b4);border:1px solid var(--border);color:var(--white);padding:11px 14px;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s;text-decoration:none;width:100%;}
+.btn-drive-open:hover{background:var(--red);border-color:var(--red);}
+.btn-drive-sm{background:var(--b4);border:1px solid var(--border);color:var(--grey);padding:5px 10px;font-size:0.72rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-drive-sm:hover{border-color:var(--red);color:var(--white);}
+.proj-drive-row{background:var(--b3);border:1px solid var(--border);border-left:3px solid var(--red);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pdr-name{font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;}
+.pdr-client{font-size:0.7rem;color:var(--grey2);margin-top:1px;}
+.drive-note{font-size:0.75rem;color:var(--grey2);line-height:1.5;margin-top:12px;padding:10px 14px;background:var(--b3);border:1px solid var(--border);border-left:2px solid var(--grey3);}
+
+/* ═══════ CALENDAR ═══════ */
+.cal-iframe-wrap{position:relative;width:100%;border:1px solid var(--border);}
+.cal-iframe-wrap iframe{width:100%;border:none;display:block;}
+
+/* ═══════ CONFIG MODAL ═══════ */
+#cfg-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.88);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+#cfg-modal.open{display:flex;}
+.cfg-box{background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--red);width:100%;max-width:480px;padding:24px;max-height:88vh;overflow-y:auto;}
+.cfg-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;}
+.cfg-close{background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.1rem;}
+.cfg-sec{margin-bottom:18px;}
+.cfg-sec-title{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey2);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.cfg-note{font-size:0.72rem;color:var(--grey2);line-height:1.5;margin-top:6px;}
+.cfg-note a{color:var(--red);text-decoration:none;}
+.btn-row{display:flex;gap:8px;margin-top:8px;}
+.btn-sec{flex:1;background:var(--b4);border:1px solid var(--border);color:var(--grey);padding:8px;font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-sec:hover{border-color:var(--red);color:var(--white);}
+
+/* ═══════ ALERTS & TOASTS ═══════ */
+.alert-bar{background:rgba(212,31,31,0.1);border-bottom:1px solid rgba(212,31,31,0.25);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;font-size:0.76rem;gap:10px;flex-shrink:0;}
+.btn-sm{background:var(--red);color:#fff;border:none;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.xbtn{background:none;border:none;color:var(--grey2);cursor:pointer;font-size:1rem;}
+#toasts{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none;max-width:320px;}
+.toast{background:var(--b3);border:1px solid var(--border);border-left:3px solid var(--red);padding:11px 14px;font-size:0.82rem;animation:tslide 0.3s var(--ease),tfade 0.4s var(--ease) 4.6s forwards;pointer-events:all;box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+.toast.ok{border-left-color:var(--green);}.toast.warn{border-left-color:var(--orange);}
+.toast .t1{font-weight:600;margin-bottom:1px;}.toast .t2{font-size:0.72rem;color:var(--grey);}
+@keyframes tslide{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes tfade{from{opacity:1}to{opacity:0;transform:translateX(110%)}}
+
+/* ═══════ ADMIN ═══════ */
+.sn-admin-btn{color:var(--red) !important;border-left-color:transparent;}
+.sn-admin-btn:hover{background:rgba(212,31,31,0.12) !important;border-left-color:var(--red) !important;}
+.proj-pop-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;margin-bottom:5px;background:var(--b4);border:1px solid var(--border);border-left:3px solid var(--grey3);gap:10px;}
+.proj-pop-item.on{border-left-color:var(--red);background:rgba(212,31,31,0.05);}
+.proj-pop-name{font-size:0.82rem;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.proj-pop-toggle{background:var(--b5);border:1px solid var(--grey3);color:var(--grey);padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.15s;white-space:nowrap;flex-shrink:0;}
+.proj-pop-toggle.on{background:var(--red);border-color:var(--red);color:#fff;}
+.proj-pop-toggle:not(.on):hover{border-color:var(--green);color:var(--green);}
+.btn-proj-manage{background:var(--b4);border:1px solid var(--border);color:var(--grey);padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.btn-proj-manage:hover{border-color:var(--red);color:var(--white);}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.fade-in{animation:fadeUp 0.4s var(--ease);}
+
+/* ═══════ SHOOTING TEAM MODAL ═══════ */
+#st-modal{display:none;position:fixed;inset:0;z-index:650;background:rgba(0,0,0,0.92);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
+#st-modal.open{display:flex;}
+.st-box{background:var(--b3);border:1px solid var(--border);border-top:3px solid var(--red);width:100%;max-width:700px;margin:auto;max-height:92vh;display:flex;flex-direction:column;}
+.st-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.st-title{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;}
+.st-proj-info{font-size:0.78rem;color:var(--grey);margin-top:2px;}
+.st-close{background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.2rem;}
+.st-body{flex:1;overflow-y:auto;padding:0;}
+.st-category{border-bottom:1px solid var(--border);}
+.st-cat-header{display:flex;align-items:center;padding:12px 20px;cursor:pointer;transition:background 0.15s;gap:10px;}
+.st-cat-header:hover{background:var(--b4);}
+.st-cat-name{font-family:'Barlow Condensed',sans-serif;font-size:0.88rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;flex:1;}
+.st-cat-count{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;color:var(--grey2);background:var(--b5);padding:2px 8px;letter-spacing:0.06em;}
+.st-cat-count.has{background:rgba(22,163,74,0.12);color:var(--green);}
+.st-cat-arrow{color:var(--grey3);font-size:0.8rem;transition:transform 0.2s;}
+.st-category.expanded .st-cat-arrow{transform:rotate(90deg);}
+.st-cat-body{display:none;padding:0 20px 14px;border-top:1px solid var(--border);background:var(--b4);}
+.st-category.expanded .st-cat-body{display:block;}
+.st-role-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.st-role-row:last-child{border-bottom:none;}
+.st-role-label{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);width:130px;flex-shrink:0;}
+.st-role-input{flex:1;min-width:100px;background:var(--black);border:1px solid var(--border);padding:8px 10px;font-family:'Barlow',sans-serif;font-size:0.82rem;color:var(--white);outline:none;transition:border-color 0.2s;}
+.st-role-input:focus{border-color:var(--red);}
+.st-role-input::placeholder{color:var(--grey3);}
+.st-role-phone{width:145px;flex-shrink:0;}
+.st-role-status{flex-shrink:0;font-size:0.85rem;width:24px;text-align:center;}
+.st-add-row{display:flex;gap:8px;padding:10px 0;align-items:center;}
+.st-add-row input{flex:1;min-width:0;background:var(--black);border:1px solid var(--border);padding:8px 10px;font-family:'Barlow',sans-serif;font-size:0.82rem;color:var(--white);outline:none;}
+.st-add-row input:focus{border-color:var(--red);}
+.st-gm-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.st-gm-item:last-of-type{border-bottom:none;}
+.st-gm-name{font-size:0.82rem;font-weight:600;flex:1;}
+.st-gm-phone{font-size:0.78rem;color:var(--grey);font-family:'Barlow Condensed',sans-serif;}
+.st-gm-status{font-size:0.8rem;flex-shrink:0;}
+.st-gm-del{background:none;border:none;color:var(--grey3);cursor:pointer;font-size:0.7rem;padding:2px 4px;}
+.st-gm-del:hover{color:var(--red);}
+.st-footer{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--border);justify-content:space-between;align-items:center;flex-shrink:0;background:var(--b4);flex-wrap:wrap;}
+.st-footer-info{font-size:0.75rem;color:var(--grey2);}
+.st-footer-info strong{color:var(--white);}
+.btn-st-open{background:rgba(212,31,31,0.08);border:1px solid rgba(212,31,31,0.3);color:var(--red);padding:5px 12px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.btn-st-open:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:768px){
+  .sidenav{position:fixed;left:0;top:50px;bottom:0;z-index:90;transform:translateX(-100%);transition:transform 0.25s var(--ease);}
+  .sidenav.mobile-open{transform:translateX(0);}
+  .app-body{display:block;}
+  .main-area{height:calc(100vh - 50px);overflow-y:auto;}
+  .two-col{grid-template-columns:1fr;}
+  .sidebar{order:-1;}
+  .sn-toggle-btn{display:block;}
+  .tb-search{display:none;}
+  .dash-hero{grid-template-columns:1fr 1fr;}
+  .dash-charts{grid-template-columns:1fr;}
+  .fin-summary{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+  .dash-hero{grid-template-columns:1fr;}
+  .fin-summary{grid-template-columns:1fr;}
+  .tb-clock{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ SPLASH / AUTH ═══════ -->
+<div id="splash" class="screen active">
+  <div class="splash-logo">
+    <div class="logo-mark"><img src="https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI" alt="Luca's Art Film" style="height:80px;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;align-items:center;gap:7px;"><div class="logo-dot"></div><div class="logo-text">LUCA'S ART FILM</div></div></div>
+    <div class="logo-sub">Workspace — v23</div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuth('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchAuth('register')">Register</button>
+    </div>
+    <div class="auth-form" id="form-login">
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-subtitle">Sign in with your email or WhatsApp phone number</div>
+      <div class="fgroup"><label class="flabel">Email or phone (+40...)</label><input type="text" class="finput" id="l-contact" placeholder="email@example.com or +40722..." /></div>
+      <button class="btn-primary" onclick="doLogin()">Continue →</button>
+      <div class="auth-footer">No account? <a onclick="switchAuth('register')">Register here</a></div>
+    </div>
+    <div class="auth-form" id="form-register" style="display:none">
+      <div class="auth-title">Create account</div>
+      <div class="auth-subtitle">Join the Luca's Art Film Workspace</div>
+      <div class="finput-row">
+        <div class="fgroup"><label class="flabel">Full name</label><input type="text" class="finput" id="r-name" placeholder="e.g. Andrei M." maxlength="25" /></div>
+        <div class="fgroup"><label class="flabel">Role</label><select class="finput" id="r-role"><option>Admin</option><option>Director</option><option>Camera</option><option>Editor</option><option>Sound</option><option>Producer</option><option>PA</option><option>Colorist</option><option>Other</option></select></div>
+      </div>
+      <div class="fgroup"><label class="flabel">Email</label><input type="email" class="finput" id="r-email" placeholder="your@email.com" /></div>
+      <div class="fgroup"><label class="flabel">WhatsApp phone (with prefix)</label><input type="tel" class="finput" id="r-phone" placeholder="+40722123456" /></div>
+      <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+      <div class="auth-footer">Already have an account? <a onclick="switchAuth('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ OTP ═══════ -->
+<div id="otp-screen" class="screen">
+  <div class="otp-box">
+    <div class="otp-title">Verify your identity</div>
+    <div class="otp-sub" id="otp-sub">Code sent...</div>
+    <div class="otp-digits">
+      <input class="otp-digit" id="otp0" maxlength="1" inputmode="numeric" />
+      <input class="otp-digit" id="otp1" maxlength="1" inputmode="numeric" />
+      <input class="otp-digit" id="otp2" maxlength="1" inputmode="numeric" />
+      <input class="otp-digit" id="otp3" maxlength="1" inputmode="numeric" />
+      <input class="otp-digit" id="otp4" maxlength="1" inputmode="numeric" />
+      <input class="otp-digit" id="otp5" maxlength="1" inputmode="numeric" />
+    </div>
+    <button class="btn-primary" onclick="verifyOTP()">Verify →</button>
+    <div class="otp-note"><a onclick="resendOTP()">Resend code</a></div>
+    <button class="btn-back" onclick="goBack()">← Back</button>
+  </div>
+</div>
+
+<!-- ═══════ APP ═══════ -->
+<div id="app-screen" class="screen">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <button class="btn-icon sn-toggle-btn" onclick="toggleSidenav()">☰</button>
+      <div class="tb-brand" onclick="showView('dashboard')"><img src="https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI" alt="LAF" style="height:28px;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" /><span style="display:none;">LUCA'S <span class="tb-red">ART FILM</span></span><span style="font-size:0.5rem;color:var(--grey3);margin-left:6px;font-weight:400;letter-spacing:0.1em;">v23</span></div>
+    </div>
+    <div class="tb-search">
+      <span class="tb-search-icon">🔍</span>
+      <input type="text" id="global-search" placeholder="Search tasks, projects, finances..." oninput="doSearch(this.value)" onfocus="doSearch(this.value)" />
+      <div class="tb-search-results" id="search-results"></div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-clock" id="clock">00:00:00</div>
+      <div class="tb-user" onclick="openCfg()">
+        <div class="tb-av" id="tb-av2"></div>
+        <span class="tb-uname" id="tb-uname2"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- SIDENAV -->
+    <div class="sidenav" id="sidenav">
+      <div class="sn-section">
+        <div class="sn-label">Workspace</div>
+        <button class="sn-item active" id="sni-dashboard" onclick="showView('dashboard')"><span class="sni">📊</span><span class="sn-txt">Dashboard</span></button>
+        <button class="sn-item" id="sni-personal" onclick="showView('personal')"><span class="sni">📋</span><span class="sn-txt">Schedule</span></button>
+        <button class="sn-item" id="sni-mytasks" onclick="showView('mytasks')"><span class="sni">✅</span><span class="sn-txt">My Tasks</span></button>
+        <button class="sn-item" id="sni-team" onclick="showView('team')"><span class="sni">👥</span><span class="sn-txt">Team</span></button>
+        <button class="sn-item" id="sni-projects" onclick="showView('projects')"><span class="sni">📁</span><span class="sn-txt">Projects</span></button>
+        <button class="sn-item" id="sni-timeline" onclick="showView('timeline')"><span class="sni">📐</span><span class="sn-txt">Timeline</span></button>
+        <button class="sn-item" id="sni-finance" onclick="showView('finance')"><span class="sni">💰</span><span class="sn-txt">Finance</span></button>
+        <button class="sn-item" id="sni-drive" onclick="showView('drive')"><span class="sni">☁️</span><span class="sn-txt">Drive</span></button>
+        <button class="sn-item" id="sni-calendar" onclick="showView('calendar')"><span class="sni">🗓</span><span class="sn-txt">Calendar</span></button>
+      </div>
+      <div class="sn-divider"></div>
+      <div class="sn-section">
+        <div class="sn-label">Documents</div>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1SlghNSoMT0vN2S1L_q4z9OPkpeKn7OQd" target="_blank"><span class="sni">📄</span><span class="sn-txt">Contracte</span></a>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1EUyulYBd8B6oH9xm3K8Rvli53XaRz5cf" target="_blank"><span class="sni">📎</span><span class="sn-txt">Anexe</span></a>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1K6R4iD2Zszp1C27uzQkbxyX_CuGB-v71" target="_blank"><span class="sni">📋</span><span class="sn-txt">Contracte DDA</span></a>
+      </div>
+      <div class="sn-divider"></div>
+      <div class="sn-section">
+        <div class="sn-label">Drive</div>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1peED4xlhUUqaHUZQGJgtSbWVum6UsY8_?usp=sharing" target="_blank"><span class="sni">🗂</span><span class="sn-txt">General</span></a>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1oMadQ4MElr1UNrukH4TmxbksSPkpAO1i?usp=sharing" target="_blank"><span class="sni">📅</span><span class="sn-txt">2026 Projects</span></a>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1YOdj1zbsB_DRN7Idwjgthf5_-0EJGyQo?usp=sharing" target="_blank"><span class="sni">📊</span><span class="sn-txt">Budgets</span></a>
+        <a class="sn-item sn-link" href="https://drive.google.com/drive/folders/1qXIkAQNmon11JBp3zqyUjAVJvfDOP0GO?usp=sharing" target="_blank"><span class="sni">💰</span><span class="sn-txt">Internal Budget</span></a>
+      </div>
+      <div class="sn-divider"></div>
+      <div class="sn-section">
+        <div class="sn-label">Quick</div>
+        <button class="sn-item" onclick="openMail()"><span class="sni">✉️</span><span class="sn-txt">Mail</span></button>
+      </div>
+      <div class="sn-section" id="admin-section" style="display:none">
+        <div class="sn-divider" style="margin:4px 10px 8px;"></div>
+        <div class="sn-label" style="color:var(--red);">Admin</div>
+        <button class="sn-item sn-admin-btn" onclick="openAssignModal()"><span class="sni">📨</span><span class="sn-txt">Assign Project</span></button>
+      </div>
+      <div class="sn-bottom">
+        <div class="sn-session">
+          <div class="sn-sess-time" id="session-time">0:00:00</div>
+          <div class="sn-sess-lbl">session today</div>
+        </div>
+        <div class="sn-user" onclick="openCfg()">
+          <div class="sn-av" id="tb-av"></div>
+          <div class="sn-uinfo"><div class="sn-uname" id="tb-uname"></div><div class="sn-urole" id="tb-role"></div></div>
+          <button class="sn-cfg">⚙</button>
+        </div>
+        <div class="tb-clock" id="clock2" style="text-align:center;padding:6px 0;font-size:1.1rem;border-top:1px solid var(--border);"></div>
+      </div>
+    </div>
+
+    <!-- ═══════ MAIN CONTENT ═══════ -->
+    <div class="main-area">
+
+      <!-- NOTIFICATION BAR -->
+      <div class="alert-bar" id="notif-bar">
+        <span>🔔 Enable notifications for task reminders & deadline alerts</span>
+        <div><button class="btn-sm" onclick="askNotif()">Enable</button><button class="xbtn" onclick="this.parentElement.parentElement.style.display='none'">✕</button></div>
+      </div>
+
+      <!-- ═══════ DASHBOARD VIEW ═══════ -->
+      <div id="view-dashboard" class="content">
+        <div class="content-inner">
+          <div class="dash-hero" id="dash-hero"></div>
+          <div class="dash-charts">
+            <div class="chart-box">
+              <div class="chart-title"><span>Task Categories</span></div>
+              <div class="chart-canvas" id="chart-cats"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title"><span>Project Progress</span></div>
+              <div class="chart-canvas" id="chart-proj"></div>
+            </div>
+          </div>
+          <!-- Active Projects on Dashboard -->
+          <div style="margin-bottom:24px;">
+            <div class="stitle" style="margin-bottom:12px;">
+              <span>Active Projects</span>
+              <button class="btn-add" onclick="openNewProject()" style="padding:5px 14px;font-size:0.75rem;">+ New Project</button>
+            </div>
+            <div id="dash-projects"></div>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-header"><div class="stitle" style="margin:0;padding:0;border:none;">Recent Activity</div></div>
+            <div id="activity-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ SCHEDULE VIEW ═══════ -->
+      <div id="view-personal" class="content" style="display:none">
+        <div class="content-inner">
+          <div class="two-col">
+            <div class="main-col">
+              <div class="stitle">Add task</div>
+              <div class="add-form" style="position:relative">
+                <div id="proj-popover" style="display:none;position:absolute;top:44px;left:0;z-index:200;background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--red);min-width:280px;max-height:320px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.6);">
+                  <div style="padding:10px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey2);">Projects — click to activate</span>
+                    <button onclick="toggleProjPopover()" style="background:none;border:none;color:var(--grey2);cursor:pointer;font-size:1rem;line-height:1;">✕</button>
+                  </div>
+                  <div id="proj-popover-list" style="padding:8px;"></div>
+                  <div style="padding:8px 12px;border-top:1px solid var(--border);">
+                    <input type="text" id="quick-proj-input" placeholder="+ New project name..." style="width:100%" onkeydown="if(event.key==='Enter')quickAddProject()" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <input type="text" class="f-name" id="fi-name" placeholder="Task / Activity..." />
+                  <select class="f-proj" id="fi-proj"><option value="">📁 No project</option></select>
+                  <button class="btn-proj-manage" onclick="toggleProjPopover()" title="Manage projects">⚙</button>
+                </div>
+                <div class="form-row" style="align-items:center">
+                  <div style="display:flex;flex-direction:column;gap:3px;">
+                    <label style="font-size:0.58rem;color:var(--grey2);letter-spacing:0.12em;text-transform:uppercase;">📅 Start date</label>
+                    <input type="date" class="f-time" id="fi-start" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:3px;">
+                    <label style="font-size:0.58rem;color:var(--grey2);letter-spacing:0.12em;text-transform:uppercase;">⏰ Deadline</label>
+                    <input type="date" class="f-time" id="fi-end" />
+                  </div>
+                  <select class="f-cat" id="fi-cat" style="align-self:flex-end">
+                    <option value="shoot">🎬 Shoot</option><option value="edit">🎞 Edit</option><option value="client">🤝 Client</option><option value="music">🎵 Music</option><option value="admin">📋 Admin</option><option value="activare">⚡ Activare</option><option value="other">🔹 Other</option>
+                  </select>
+                  <button class="btn-add" onclick="addTask()" style="align-self:flex-end">+ ADD</button>
+                </div>
+                <div class="form-row">
+                  <textarea class="f-note" id="fi-note" placeholder="Notes, location, equipment..."></textarea>
+                </div>
+              </div>
+              <div class="stitle">
+                <span>Today's Schedule — <em id="tc">0</em> tasks</span>
+                <span class="ov-count" id="ov-lbl" style="display:none"></span>
+              </div>
+              <div id="tl"></div>
+            </div>
+            <div class="sidebar">
+              <div class="scard"><div class="stitle">Up Next</div><div id="next-content"><div class="no-next">No tasks scheduled</div></div></div>
+              <div class="scard" id="active-card" style="display:none"><div class="stitle">In Progress</div><div class="elapsed" id="el-time">0:00</div><div class="elapsed-sub" id="el-name">—</div></div>
+              <div class="scard"><div class="stitle">Today's Progress</div><div class="pbar-bg"><div class="pbar-fill" id="pbar" style="width:0%"></div></div><div class="pbar-lbl"><span id="p-done">0 done</span><span id="p-tot">0 total</span></div>
+                <div class="stats">
+                  <div class="stat"><div class="sn" id="s-done">0</div><div class="sl">Done</div></div>
+                  <div class="stat"><div class="sn" id="s-rem">0</div><div class="sl">Remaining</div></div>
+                  <div class="stat"><div class="sn" id="s-ov" style="color:var(--red)">0</div><div class="sl" style="color:var(--red)">Overdue</div></div>
+                  <div class="stat"><div class="sn" id="s-pct">0%</div><div class="sl">Progress</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ MY TASKS VIEW ═══════ -->
+      <div id="view-mytasks" class="content" style="display:none">
+        <div class="content-inner" style="max-width:800px">
+          <div class="stitle" style="margin-bottom:16px">✅ My Tasks — <em id="mytasks-cnt">across all projects</em></div>
+          <div id="mytasks-list"><div class="proj-empty"><span class="proj-empty-icon">✅</span>No tasks assigned to you yet.</div></div>
+        </div>
+      </div>
+
+      <!-- ═══════ TEAM VIEW ═══════ -->
+      <div id="view-team" class="content" style="display:none">
+        <div class="content-inner">
+          <div class="stitle" style="margin-bottom:16px">👥 Team Overview — <em id="team-cnt">0</em> people across all projects</div>
+          <div id="team-grid" class="team-grid"></div>
+        </div>
+      </div>
+
+      <!-- ═══════ PROJECTS LIST VIEW ═══════ -->
+      <div id="view-projects" class="content" style="display:none">
+        <div class="content-inner" style="max-width:760px">
+          <div class="stitle" style="margin-bottom:16px">
+            <span>Projects — <em id="proj-cnt">0</em> active</span>
+            <button class="btn-add" onclick="openNewProject()" style="padding:6px 16px;font-size:0.78rem;">+ New Project</button>
+          </div>
+          <div id="proj-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══════ SINGLE PROJECT VIEW ═══════ -->
+      <div id="view-project-detail" class="content" style="display:none">
+        <div class="content-inner" style="max-width:800px">
+          <div style="margin-bottom:16px;">
+            <button class="btn-icon" onclick="showView('projects')" style="margin-bottom:12px;">← Back to Projects</button>
+          </div>
+          <div id="proj-detail-content"></div>
+        </div>
+      </div>
+
+      <!-- ═══════ TIMELINE VIEW ═══════ -->
+      <div id="view-timeline" class="content" style="display:none">
+        <div class="content-inner" style="max-width:100%">
+          <div class="timeline-header">
+            <div class="stitle" style="margin:0;padding:0;border:none;">📐 Project Timeline — <em id="tl-year">2026</em></div>
+          </div>
+          <div class="timeline-container" id="timeline-container"></div>
+        </div>
+      </div>
+
+      <!-- ═══════ FINANCE VIEW ═══════ -->
+      <div id="view-finance" class="content" style="display:none">
+        <div class="content-inner" style="max-width:960px">
+          <div class="stitle" style="margin-bottom:16px">💰 Finance Overview</div>
+          <div class="fin-summary" id="fin-summary"></div>
+          <div class="stitle" style="margin-bottom:12px">Add Transaction</div>
+          <div class="add-form" style="margin-bottom:24px">
+            <div class="form-row" style="align-items:flex-end">
+              <input type="text" class="f-name" id="fin-desc" placeholder="Description (e.g. Camera rental, Client payment...)" />
+              <select id="fin-type" style="width:120px"><option value="income">💚 Income</option><option value="expense">🔴 Expense</option></select>
+              <input type="number" id="fin-amount" placeholder="Amount" style="width:120px" step="0.01" />
+              <select id="fin-currency" style="width:80px"><option>RON</option><option>EUR</option><option>USD</option></select>
+            </div>
+            <div class="form-row" style="align-items:flex-end">
+              <select id="fin-proj" style="width:180px"><option value="">— No project —</option></select>
+              <input type="date" id="fin-date" style="width:140px" />
+              <select id="fin-status" style="width:120px"><option value="paid">✅ Paid</option><option value="pending">⏳ Pending</option><option value="overdue">🚨 Overdue</option></select>
+              <input type="text" id="fin-notes" placeholder="Notes..." style="flex:1" />
+              <button class="btn-add" onclick="addTransaction()">+ Add</button>
+            </div>
+          </div>
+          <div class="stitle" style="margin-bottom:12px">Transactions — <em id="fin-cnt">0</em></div>
+          <div id="fin-table-wrap" style="overflow-x:auto"></div>
+        </div>
+      </div>
+
+      <!-- ═══════ DRIVE VIEW ═══════ -->
+      <div id="view-drive" class="content" style="display:none">
+        <div class="content-inner" style="max-width:960px">
+          <div class="dsb">
+            <div><div style="font-size:0.65rem;color:var(--grey2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:3px;">Time in app today</div><div class="dsb-time" id="dsb-time">0:00:00</div></div>
+            <div class="dsb-stats">
+              <div class="dsb-stat"><div class="dsb-n" id="dsb-tasks">0</div><div class="dsb-l">Tasks today</div></div>
+              <div class="dsb-stat"><div class="dsb-n" id="dsb-done">0</div><div class="dsb-l">Completed</div></div>
+              <div class="dsb-stat"><div class="dsb-n" id="dsb-proj">0</div><div class="dsb-l">Active projects</div></div>
+            </div>
+          </div>
+          <div class="stitle" style="margin-bottom:14px">Drive Folders</div>
+          <div class="drive-grid">
+            <div class="drive-card"><div class="dc-header"><div class="dc-icon" style="background:rgba(37,99,235,0.15);color:#3b82f6">☁️</div><div><div class="dc-title">General Drive</div><div class="dc-sub">Main company folder</div></div></div><div class="dc-desc">All Luca's Art Film files, assets and documents.</div><a class="btn-drive-open" href="https://drive.google.com/drive/folders/1peED4xlhUUqaHUZQGJgtSbWVum6UsY8_?usp=sharing" target="_blank"><span>Open in Drive</span><span>→</span></a></div>
+            <div class="drive-card"><div class="dc-header"><div class="dc-icon" style="background:rgba(147,51,234,0.15);color:#9333ea">📅</div><div><div class="dc-title">2026 Projects</div><div class="dc-sub">All 2026 project files</div></div></div><div class="dc-desc">Folder with all projects and deliverables for 2026.</div><a class="btn-drive-open" href="https://drive.google.com/drive/folders/1oMadQ4MElr1UNrukH4TmxbksSPkpAO1i?usp=sharing" target="_blank"><span>Open in Drive</span><span>→</span></a></div>
+            <div class="drive-card"><div class="dc-header"><div class="dc-icon" style="background:rgba(22,163,74,0.15);color:#16a34a">📊</div><div><div class="dc-title">Budgets</div><div class="dc-sub">Project budgets</div></div></div><div class="dc-desc">Directory with all project budgets and financial documents.</div><a class="btn-drive-open" href="https://drive.google.com/drive/folders/1YOdj1zbsB_DRN7Idwjgthf5_-0EJGyQo?usp=sharing" target="_blank"><span>Open in Drive</span><span>→</span></a></div>
+            <div class="drive-card"><div class="dc-header"><div class="dc-icon" style="background:rgba(234,124,10,0.15);color:#ea7c0a">💰</div><div><div class="dc-title">Internal Budget</div><div class="dc-sub">Internal team finances</div></div></div><div class="dc-desc">Internal budget directory for Luca's Art Film operations.</div><a class="btn-drive-open" href="https://drive.google.com/drive/folders/1qXIkAQNmon11JBp3zqyUjAVJvfDOP0GO?usp=sharing" target="_blank"><span>Open in Drive</span><span>→</span></a></div>
+          </div>
+          <div class="stitle" style="margin-bottom:14px">Quick Access — Active Projects</div>
+          <div id="drive-proj-links"></div>
+          <div class="drive-note">💡 Add a Drive link to each project in the <strong>📁 Projects</strong> tab.</div>
+        </div>
+      </div>
+
+      <!-- ═══════ CALENDAR VIEW ═══════ -->
+      <div id="view-calendar" class="content" style="display:none">
+        <div class="content-inner" style="max-width:960px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <div class="stitle" style="margin:0;padding:0;border:none;">🗓 Calendar</div>
+            <button class="tl-btn" id="cal-toggle-btn" onclick="toggleCalView()">⊞ Month View</button>
+          </div>
+          <div class="cal-iframe-wrap">
+            <iframe id="cal-iframe" src="https://calendar.google.com/calendar/embed?src=rlj8su7a7vgrprnljn9qe7m418%40group.calendar.google.com&ctz=Europe%2FBucharest&mode=WEEK&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&bgcolor=%23000000&color=%23D41F1F" style="background:#000" height="720" frameborder="0" scrolling="no"></iframe>
+          </div>
+          <div style="margin-top:10px;font-size:0.72rem;color:var(--grey2);">
+            📌 Calendar: <strong style="color:var(--white)">Luca's Art Film</strong> —
+            <a href="https://calendar.google.com/calendar/ical/rlj8su7a7vgrprnljn9qe7m418%40group.calendar.google.com/public/basic.ics" style="color:var(--red);font-size:0.7rem;" target="_blank">Export .ics</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-area -->
+  </div><!-- /app-body -->
+
+<!-- ═══════ DOCUMENT MODAL ═══════ -->
+<div id="doc-modal" class="doc-modal-overlay">
+  <div class="doc-modal-box">
+    <div class="doc-modal-header">
+      <div><div class="doc-modal-title" id="doc-modal-title">📄 Contract</div><div class="doc-number-display" id="doc-number-display">LAF-C-001</div></div>
+      <button onclick="closeDocModal()" style="background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.2rem;">✕</button>
+    </div>
+    <div class="doc-modal-meta">
+      <div class="doc-meta-field"><label>Număr document</label><input type="text" id="doc-number-input" placeholder="ex: 001" /></div>
+      <div class="doc-meta-field"><label>Client / Beneficiar</label><input type="text" id="doc-client" placeholder="Nume client..." /></div>
+      <div class="doc-meta-field"><label>Data documentului</label><input type="date" id="doc-date" /></div>
+      <div class="doc-meta-field"><label>Proiect (opțional)</label><select id="doc-project"><option value="">— Alege proiect —</option></select></div>
+      <div class="doc-meta-field"><label>Responsabil</label><input type="text" id="doc-responsible" placeholder="Nume..." /></div>
+      <div class="doc-meta-field"><label>Valoare (opțional)</label><input type="text" id="doc-value" placeholder="ex: 2500 RON" /></div>
+    </div>
+    <div class="doc-body">
+      <div style="font-size:0.62rem;color:var(--grey2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Conținut document — editabil</div>
+      <textarea id="doc-content" spellcheck="true" placeholder="Conținutul documentului..."></textarea>
+    </div>
+    <div class="doc-footer">
+      <span class="doc-drive-note" id="doc-drive-note"></span>
+      <button class="btn-doc-save" onclick="saveDocToHistory()">💾 Salvează</button>
+      <button class="btn-doc-print" onclick="printDoc()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ASSIGN TASK MODAL ═══════ -->
+<div id="assign-task-modal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.88);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--blue);width:100%;max-width:440px;padding:24px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
+      👤 Assign Task <button onclick="closeAssignTask()" style="background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.1rem;">✕</button>
+    </div>
+    <div id="assign-task-name" style="font-size:0.82rem;color:var(--grey);margin-bottom:18px;font-style:italic;"></div>
+    <div class="fgroup"><label class="flabel">Assign to — Team Member Name</label><input type="text" class="finput" id="at-member-name" placeholder="e.g. Andrei M." style="width:100%" /></div>
+    <div class="fgroup"><label class="flabel">Their WhatsApp (+40...)</label><input type="tel" class="finput" id="at-phone" placeholder="+40722123456" style="width:100%" /></div>
+    <div class="fgroup"><label class="flabel">Message (optional)</label><textarea class="finput" id="at-msg" placeholder="Instructions, notes..." style="width:100%;height:64px;resize:none;"></textarea></div>
+    <div class="fgroup"><label class="flabel">Notify via</label>
+      <div style="display:flex;gap:8px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.8rem;color:var(--grey)"><input type="checkbox" id="at-notif-wa" checked style="accent-color:var(--red)"> WhatsApp</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.8rem;color:var(--grey)"><input type="checkbox" id="at-notif-sms" style="accent-color:var(--red)"> SMS</label>
+      </div>
+    </div>
+    <div id="at-status" style="font-size:0.78rem;margin-bottom:10px;display:none;padding:8px 12px;border-left:3px solid var(--green);background:rgba(22,163,74,0.08);"></div>
+    <button class="btn-primary" onclick="sendTaskAssignment()">📨 Assign & Notify</button>
+  </div>
+</div>
+
+<!-- ═══════ ASSIGN PROJECT MODAL ═══════ -->
+<div id="assign-modal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.88);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--b3);border:1px solid var(--border);border-top:2px solid var(--red);width:100%;max-width:460px;padding:24px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+      📨 Assign Project <button onclick="closeAssignModal()" style="background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.1rem;">✕</button>
+    </div>
+    <div class="fgroup"><label class="flabel">Project</label><select class="finput" id="assign-proj" style="width:100%"><option value="">— Select project —</option></select></div>
+    <div class="fgroup"><label class="flabel">Team member name</label><input type="text" class="finput" id="assign-name" placeholder="e.g. Andrei M." style="width:100%" /></div>
+    <div class="fgroup"><label class="flabel">Their WhatsApp (+40...)</label><input type="tel" class="finput" id="assign-phone" placeholder="+40722123456" style="width:100%" /></div>
+    <div class="fgroup"><label class="flabel">Message (optional)</label><textarea class="finput" id="assign-msg" placeholder="Any notes..." style="width:100%;height:80px;resize:none;"></textarea></div>
+    <div id="assign-status" style="font-size:0.78rem;margin-bottom:10px;display:none;padding:8px 12px;border-left:3px solid var(--green);background:rgba(22,163,74,0.08);"></div>
+    <button class="btn-primary" onclick="sendAssignment()">📨 Send via WhatsApp</button>
+    <div style="font-size:0.72rem;color:var(--grey2);margin-top:10px;line-height:1.5;">Requires Twilio + Worker configured in ⚙ Settings.</div>
+  </div>
+</div>
+
+<!-- ═══════ NEW PROJECT MODAL ═══════ -->
+<div id="new-proj-modal" style="display:none;position:fixed;inset:0;z-index:640;background:rgba(0,0,0,0.92);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:var(--b3);border:1px solid var(--border);border-top:3px solid var(--red);width:100%;max-width:620px;margin:auto;padding:24px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+      📁 New Project <button onclick="closeNewProject()" style="background:none;border:none;color:var(--grey);cursor:pointer;font-size:1.2rem;">✕</button>
+    </div>
+    <div class="fgroup"><label class="flabel">Project Name</label><input type="text" class="finput" id="new-proj-name" placeholder="e.g. Wedding Iași 2026" maxlength="40" style="width:100%" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="fgroup"><label class="flabel">Client</label><input type="text" class="finput" id="new-proj-client" placeholder="Client name..." maxlength="30" style="width:100%" /></div>
+      <div class="fgroup"><label class="flabel">Budget (RON)</label><input type="text" class="finput" id="new-proj-budget" placeholder="e.g. 5000" style="width:100%" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="fgroup"><label class="flabel">📅 Shoot Date</label><input type="date" class="finput" id="new-proj-date" style="width:100%" /></div>
+      <div class="fgroup"><label class="flabel">⏰ Deadline</label><input type="date" class="finput" id="new-proj-deadline" style="width:100%" /></div>
+    </div>
+    <div class="fgroup"><label class="flabel">🔗 Drive Link (optional)</label><input type="text" class="finput" id="new-proj-drive" placeholder="https://drive.google.com/..." style="width:100%" /></div>
+    <div class="fgroup"><label class="flabel">Description</label><textarea class="finput" id="new-proj-note" placeholder="Description, location, details..." style="width:100%;height:60px;resize:none;"></textarea></div>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn-icon" onclick="closeNewProject()">Cancel</button>
+      <button class="btn-add" onclick="addProject()" style="padding:10px 28px;">+ Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SHOOTING TEAM MODAL ═══════ -->
+<div id="st-modal">
+  <div class="st-box">
+    <div class="st-header">
+      <div>
+        <div class="st-title">🎬 Shooting Team</div>
+        <div class="st-proj-info" id="st-proj-info">Project name</div>
+      </div>
+      <button class="st-close" onclick="closeShootingTeam()">✕</button>
+    </div>
+    <div class="st-body" id="st-body"></div>
+    <div class="st-footer">
+      <div class="st-footer-info" id="st-footer-info">0 members added</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-add" onclick="saveShootingTeam()" style="padding:8px 20px;">💾 Save Team</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CONFIG MODAL ═══════ -->
+<div id="cfg-modal">
+  <div class="cfg-box">
+    <div class="cfg-title">⚙ Settings & Notifications<button class="cfg-close" onclick="closeCfg()">✕</button></div>
+    <div class="cfg-sec"><div class="cfg-sec-title">My Profile</div>
+      <div class="fgroup"><label class="flabel">Name</label><input type="text" class="finput" id="cfg-name" style="width:100%" /></div>
+      <div class="fgroup"><label class="flabel">Phone (with prefix)</label><input type="tel" class="finput" id="cfg-phone" placeholder="+40722123456" style="width:100%" /></div>
+    </div>
+    <div class="cfg-sec"><div class="cfg-sec-title">Web Push (browser)</div>
+      <div class="fgroup"><label class="flabel">VAPID Public Key</label><input type="text" class="finput" id="cfg-vapid-pub" placeholder="B... (public key)" style="width:100%" /></div>
+      <div class="fgroup"><label class="flabel">Push Server URL</label><input type="text" class="finput" id="cfg-push-url" placeholder="https://<your>.workers.dev" style="width:100%" /></div>
+      <div class="btn-row">
+        <button class="btn-sec" onclick="subscribeWebPush()">🔔 Subscribe</button>
+        <button class="btn-sec" onclick="sendTestPush()" style="margin-left:8px;">📬 Test push</button>
+      </div>
+      <div style="font-size:0.72rem;color:var(--grey2);margin-top:6px;">Press Subscribe, then allow browser notifications. You can send a test push after.</div>
+      <div id="push-status" style="font-size:0.78rem;color:var(--grey2);margin-top:8px;"></div>
+    </div>
+    <div class="cfg-sec"><div class="cfg-sec-title">Google Sheets — Cloud Database</div>
+      <div class="fgroup"><label class="flabel">Sheet DB URL (Apps Script Web App)</label><input type="text" class="finput" id="cfg-sheet-url" placeholder="https://script.google.com/macros/s/XXXX/exec" style="width:100%" /></div>
+      <div class="cfg-note">Creează un Google Sheet, pune codul din <code>laf-sheets-api.gs</code> în Apps Script, deploy ca Web App, și lipește URL-ul aici.</div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn-sec" onclick="syncToSheet()">⬆️ Upload to Sheet</button>
+        <button class="btn-sec" onclick="syncFromSheet()">⬇️ Download from Sheet</button>
+      </div>
+    </div>
+    <div class="cfg-sec"><div class="cfg-sec-title">Notification timing</div>
+      <div class="fgroup"><label class="flabel">Reminder before task starts</label>
+        <select class="finput" id="cfg-remind" style="width:100%"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="saveCfg()" style="margin-top:12px">Save Settings</button>
+    <div style="text-align:center;margin-top:12px"><button class="btn-sec" onclick="logout()" style="color:var(--red);border-color:rgba(212,31,31,0.4)">Sign Out</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// LUCA'S ART FILM WORKSPACE — v11 (FINAL)
+// All previous versions (1-10) are deprecated.
+// ═══════════════════════════════════════════
+const LAF_VERSION = 23;
+localStorage.setItem('laf_current_version', LAF_VERSION);
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let ME=null, myTasks=[], teamData={}, projects=[], transactions=[], activityLog=[];
+let CFG={sheetDbUrl:'',vapidPublicKey:'',pushUrl:'',remind:30,mailAddr:''};
+let notifEnabled=false, notifSent=new Set(), overdueSent=new Set(), sessionStart=null;
+let pendingContact='', generatedOTP='';
+const CAT={shoot:'Shoot',edit:'Edit',client:'Client',music:'Music',admin:'Admin',activare:'Activare',other:'Other'};
+const CAT_COLORS={shoot:'#d41f1f',edit:'#16a34a',client:'#ea7c0a',music:'#9333ea',admin:'#2563eb',activare:'#06b6d4',other:'#555'};
+const COLORS=['#d41f1f','#16a34a','#ea7c0a','#9333ea','#2563eb','#0891b2','#d97706','#be185d'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function uid(n){return btoa(n+Date.now()).replace(/[^a-z0-9]/gi,'').slice(0,16);}
+function initials(n){return(n||'?').split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'?';}
+function ucolor(id){let h=0;for(let c of(id||''))h=(h*31+c.charCodeAt(0))&0xffff;return COLORS[h%COLORS.length];}
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function t2m(t){if(!t)return -1;const[h,m]=t.split(':').map(Number);return h*60+m;}
+function nowM(){const n=new Date();return n.getHours()*60+n.getMinutes();}
+function nowS(){const n=new Date();return n.getHours()*3600+n.getMinutes()*60+n.getSeconds();}
+function secSince(ts){const[h,m]=ts.split(':').map(Number);const n=new Date();return Math.floor((n-new Date(n.getFullYear(),n.getMonth(),n.getDate(),h,m,0))/1000);}
+function fmtD(s){const a=Math.abs(s),h=Math.floor(a/3600),m=Math.floor((a%3600)/60),sec=a%60;return h>0?h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):m+':'+String(sec).padStart(2,'0');}
+function fmtC(s){if(s<=0)return'NOW';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h>0?h+'h '+String(m).padStart(2,'0')+'m':m>0?m+'m '+String(sec).padStart(2,'0')+'s':sec+'s';}
+function isEmail(s){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);}
+function isPhone(s){return/^\+?\d{8,15}$/.test(s.replace(/\s/g,''));}
+function ls_get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function ls_set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function fmtMoney(n,c){return(n<0?'-':'')+Math.abs(n).toLocaleString('ro-RO',{minimumFractionDigits:0,maximumFractionDigits:2})+' '+(c||'RON');}
+function fmtDate(s){if(!s)return'';try{const[y,m,d]=s.split('-');return d+'.'+m+'.'+y;}catch(e){return s;}}
+function timeAgo(ts){const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'acum';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+
+// ═══════════════════════════════════════════
+// STORAGE (shared + local)
+// ═══════════════════════════════════════════
+async function storeShared(k,v){if(window.storage)try{await window.storage.set(k,JSON.stringify(v),true);return;}catch(e){}try{localStorage.setItem('__s_'+k,JSON.stringify(v));}catch(e){}}
+async function loadShared(k){if(window.storage)try{const r=await window.storage.get(k,true);return r?JSON.parse(r.value):null;}catch(e){}try{const v=localStorage.getItem('__s_'+k);return v?JSON.parse(v):null;}catch(e){return null;}}
+async function listShared(prefix){if(window.storage)try{const r=await window.storage.list(prefix,true);return r?r.keys:[];}catch(e){}const keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('__s_'+prefix))keys.push(k.replace('__s_',''));}}catch(e){}return keys;}
+
+// ═══════════════════════════════════════════
+// ACTIVITY LOG
+// ═══════════════════════════════════════════
+function logActivity(icon,text){activityLog.unshift({icon,text,ts:Date.now()});if(activityLog.length>50)activityLog.length=50;ls_set('laf_activity_'+ME.userId,activityLog);}
+
+// ═══════════════════════════════════════════
+// SCREENS & AUTH
+// ═══════════════════════════════════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function switchAuth(t){document.querySelectorAll('.auth-tab').forEach((b,i)=>b.classList.toggle('active',(i===0&&t==='login')||(i===1&&t==='register')));document.getElementById('form-login').style.display=t==='login'?'block':'none';document.getElementById('form-register').style.display=t==='register'?'block':'none';}
+function doLogin(){const contact=document.getElementById('l-contact').value.trim();if(!contact){document.getElementById('l-contact').focus();return;}if(!isEmail(contact)&&!isPhone(contact)){toast('Invalid format','Use a valid email or phone (+40...)','');return;}const users=ls_get('laf_users')||{};const found=Object.values(users).find(u=>u.email===contact||u.phone===contact);if(!found){toast('Account not found','Please register first','');return;}pendingContact=contact;sendOTP(contact,found.name);}
+function doRegister(){const name=document.getElementById('r-name').value.trim();const role=document.getElementById('r-role').value;const email=document.getElementById('r-email').value.trim();const phone=document.getElementById('r-phone').value.trim();if(!name){document.getElementById('r-name').focus();return;}if(!email&&!phone){toast('Add at least email or phone','','');return;}if(email&&!isEmail(email)){toast('Invalid email','','');return;}if(phone&&!isPhone(phone)){toast('Invalid phone','Include prefix e.g. +40...','');return;}const users=ls_get('laf_users')||{};if(email&&Object.values(users).find(u=>u.email===email)){toast('Email already registered','Sign in instead','');return;}const userId=uid(name+email+phone);users[userId]={userId,name,role,email,phone};ls_set('laf_users',users);pendingContact=email||phone;sendOTP(pendingContact,name);}
+function sendOTP(contact,name){
+  generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
+  const subHtml = 'Your code: <strong style="font-size:1.2rem;color:var(--red);letter-spacing:0.15em;">' + generatedOTP + '</strong>' +
+    '<br><small style="color:var(--grey2);">Enter this code below to continue</small>';
+  document.getElementById('otp-sub').innerHTML = subHtml;
+  setupOTPInputs();
+  showScreen('otp-screen');
+}
+function setupOTPInputs(){for(let i=0;i<6;i++){const inp=document.getElementById('otp'+i);inp.value='';inp.oninput=function(){if(this.value.length===1&&i<5)document.getElementById('otp'+(i+1)).focus();};inp.onkeydown=function(e){if(e.key==='Backspace'&&!this.value&&i>0)document.getElementById('otp'+(i-1)).focus();};}setTimeout(()=>document.getElementById('otp0').focus(),100);}
+function verifyOTP(){const entered=Array.from({length:6},(_,i)=>document.getElementById('otp'+i).value).join('');if(entered.length<6){toast('Enter the full 6-digit code','','');return;}if(entered!==generatedOTP){toast('Incorrect code','Please try again','');return;}const users=ls_get('laf_users')||{};const user=Object.values(users).find(u=>u.email===pendingContact||u.phone===pendingContact);if(!user){toast('Error — user not found','','');return;}ME=user;ls_set('laf_session',ME);startApp();}
+function resendOTP(){sendOTP(pendingContact,'');toast('New code generated','','warn');}
+function goBack(){showScreen('splash');}
+function logout(){ls_set('laf_session',null);ME=null;myTasks=[];teamData={};closeCfg();showScreen('splash');}
+
+// ═══════════════════════════════════════════
+// START APP
+// ═══════════════════════════════════════════
+function startApp(){
+  try{
+  showScreen('app-screen');
+  document.getElementById('tb-av').textContent=initials(ME.name);document.getElementById('tb-av').style.background=ucolor(ME.userId);
+  document.getElementById('tb-av2').textContent=initials(ME.name);document.getElementById('tb-av2').style.background=ucolor(ME.userId);
+  document.getElementById('tb-uname').textContent=ME.name;document.getElementById('tb-uname2').textContent=ME.name;
+  const roleEl=document.getElementById('tb-role');if(roleEl)roleEl.textContent=ME.role||'';
+  if(ME.role==='Admin'){const as=document.getElementById('admin-section');if(as)as.style.display='block';}
+  const savedTasks=ls_get('laf_tasks_'+ME.userId+'_'+todayKey());if(savedTasks)myTasks=savedTasks;
+  const savedProj=ls_get('laf_projects');if(savedProj)projects=savedProj;
+  const savedCfg=ls_get('laf_cfg_'+ME.userId);if(savedCfg)CFG={...CFG,...savedCfg};
+  const savedTx=ls_get('laf_transactions');if(savedTx)transactions=savedTx;
+  const savedAct=ls_get('laf_activity_'+ME.userId);if(savedAct)activityLog=savedAct;
+  const prevSec=ls_get('laf_sess_'+todayKey())||0;sessionStart=Date.now()-prevSec*1000;
+  setDefaultTimes();refreshProjDropdown();refreshFinProjDropdown();
+  render();renderDashboard();
+  syncToShared();syncFromShared();
+  setInterval(syncFromShared,12000);
+  if(Notification.permission==='granted'){notifEnabled=true;document.getElementById('notif-bar').style.display='none';}
+  else if(Notification.permission==='denied')document.getElementById('notif-bar').style.display='none';
+  updateClock();
+  setInterval(()=>{updateClock();updateTimers();checkAlerts();updateSession();},1000);
+  setInterval(render,60000);
+  }catch(err){console.error('startApp error:',err);}
+}
+function setDefaultTimes(){const today=new Date().toISOString().slice(0,10);document.getElementById('fi-start').value=today;document.getElementById('fi-end').value='';document.getElementById('fin-date').value=today;}
+
+// ═══════════════════════════════════════════
+// SYNC
+// ═══════════════════════════════════════════
+async function syncToShared(){await storeShared('laf_'+todayKey()+':'+ME.userId,{name:ME.name,role:ME.role,userId:ME.userId,tasks:myTasks,ts:Date.now()});}
+async function syncFromShared(){const keys=await listShared('laf_'+todayKey()+':');const nt={};for(const k of keys){const d=await loadShared(k);if(d&&d.userId)nt[d.userId]=d;}nt[ME.userId]={name:ME.name,role:ME.role,userId:ME.userId,tasks:myTasks,ts:Date.now()};teamData=nt;if(document.getElementById('view-team').style.display!=='none')renderTeam();}
+function saveTasks(){ls_set('laf_tasks_'+ME.userId+'_'+todayKey(),myTasks);syncToShared();}
+
+// ═══════════════════════════════════════════
+// CLOCK & SESSION
+// ═══════════════════════════════════════════
+function updateClock(){const n=new Date(),fmt=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');document.getElementById('clock').textContent=fmt;const c2=document.getElementById('clock2');if(c2)c2.textContent=fmt;}
+function updateSession(){if(!sessionStart)return;const el=Math.floor((Date.now()-sessionStart)/1000);const h=Math.floor(el/3600),m=Math.floor((el%3600)/60),s=el%60;const fmt=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const e1=document.getElementById('session-time');if(e1)e1.textContent=fmt;const e2=document.getElementById('dsb-time');if(e2)e2.textContent=fmt;if(el%15===0)ls_set('laf_sess_'+todayKey(),el);}
+
+// ═══════════════════════════════════════════
+// STATUS
+// ═══════════════════════════════════════════
+function getStatus(task){if(task.status==='done')return'done';const nm=nowM(),sm=t2m(task.start),em=task.end?t2m(task.end):sm+90;if(task.end&&nm>=em)return'overdue';if(nm>=sm&&nm<em)return'active';if((sm-nm)*60<=(CFG.remind||30)*60&&sm>nm)return'soon';if(sm>nm)return'upcoming';return'past';}
+function gst(t){if(t.status==='done')return'done';const nm=nowM(),sm=t2m(t.start),em=t.end?t2m(t.end):sm+90;if(t.end&&nm>=em)return'overdue';if(nm>=sm&&nm<em)return'active';if((sm-nm)*60<=1800&&sm>nm)return'soon';if(sm>nm)return'upcoming';return'past';}
+
+// ═══════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════
+function askNotif(){requestNotifPermission().then(ok=>{if(ok){notifEnabled=true;document.getElementById('notif-bar').style.display='none';toast('🔔 Notifications enabled!','You\'ll get alerts on your phone','ok');}});}
+function toast(t1,t2,type){const w=document.getElementById('toasts'),el=document.createElement('div');el.className='toast'+(type?' '+type:'');el.innerHTML='<div class="t1">'+t1+'</div>'+(t2?'<div class="t2">'+t2+'</div>':'');w.appendChild(el);setTimeout(()=>el.remove(),5000);}
+function pushAlert(title,body,type){toast(title,body,type);if(notifEnabled&&Notification.permission==='granted')try{new Notification(title,{body,tag:title});}catch(e){}}
+async function sendEmail(){return false;} // Email disabled — WhatsApp only
+// WhatsApp/SMS support removed. Notifications are handled in-app via push.
+async function sendWA(){
+  console.warn('sendWA called, but WhatsApp notifications are disabled.');
+  return false;
+}
+async function sendSMS(){
+  console.warn('sendSMS called, but SMS notifications are disabled.');
+  return false;
+}
+async function notifyReminder(task){const k='r_'+task.id;if(notifSent.has(k))return;notifSent.add(k);const proj=task.project?` [${task.project}]`:'';pushAlert('⏰ Reminder '+(CFG.remind||30)+'min','"'+task.name+'"'+proj+' at '+task.start,'warn');}
+async function notifyOverdue(task){const k='o_'+task.id;if(overdueSent.has(k))return;overdueSent.add(k);const proj=task.project?` [${task.project}]`:'';pushAlert('🚨 Deadline missed!','"'+task.name+'"'+proj+' — '+task.end,'');}
+function checkAlerts(){const nm=nowM(),ns=new Date().getSeconds(),rm=CFG.remind||30;myTasks.forEach(t=>{if(t.status==='done')return;const sm=t2m(t.start),em=t.end?t2m(t.end):-1,diff=sm-nm;if(diff===rm&&ns<3)notifyReminder(t);if(diff===0&&ns<3){const k='s_'+t.id;if(!notifSent.has(k)){notifSent.add(k);pushAlert('🎬 Starting now!','"'+t.name+'"','');}}if(em>0&&nm>=em)notifyOverdue(t);});}
+
+// ═══════════════════════════════════════════
+// PROJECT DEADLINE NOTIFICATIONS
+// ═══════════════════════════════════════════
+function getProjectTeamPhones(p){
+  const phones=[];
+  // Members (producers)
+  const members=Array.isArray(p.members)?p.members:[];
+  members.forEach(m=>{if(m.phone)phones.push({name:m.name||'',phone:m.phone,role:m.role||'Member'});});
+  // Shooting team
+  if(p.shootingTeam&&typeof p.shootingTeam==='object'){
+    ST_CATEGORIES.forEach(cat=>{
+      const data=p.shootingTeam[cat.id];if(!data||typeof data!=='object')return;
+      const roles=data.roles&&typeof data.roles==='object'?data.roles:{};
+      const generic=Array.isArray(data.generic)?data.generic:[];
+      Object.entries(roles).forEach(([role,rd])=>{if(rd&&rd.name&&rd.phone)phones.push({name:rd.name,phone:rd.phone,role:role});});
+      generic.forEach(g=>{if(g&&g.name&&g.phone)phones.push({name:g.name,phone:g.phone,role:cat.label});});
+    });
+  }
+  // Deduplicate by phone
+  const seen=new Set();
+  return phones.filter(p=>{if(seen.has(p.phone))return false;seen.add(p.phone);return true;});
+}
+
+async function checkProjectDeadlines(){
+  const today=new Date();
+  const todayStr=today.toISOString().slice(0,10);
+  const sentKey='laf_deadline_sent';
+  const sent=ls_get(sentKey)||{};
+  
+  for(const p of projects){
+    if(!p.active||!p.deadline)continue;
+    const deadline=new Date(p.deadline+'T00:00:00');
+    const diffMs=deadline.getTime()-today.getTime();
+    const diffDays=Math.ceil(diffMs/(1000*60*60*24));
+    
+    // Check 3 days before
+    if(diffDays===3){
+      const key=p.id+'_3d_'+p.deadline;
+      if(!sent[key]){
+        notifyPush('⏰ Deadline in 3 days','📁 '+p.name+(p.client?' — '+p.client:'')+'\n⏰ '+fmtDate(p.deadline),'deadline3-'+p.id);
+        toast('⏰ Deadline in 3 days: '+p.name,'','warn');
+        logActivity('⏰','Deadline reminder (3 days) for '+p.name);
+        sent[key]=todayStr;ls_set(sentKey,sent);
+      }
+    }
+    
+    // Check 1 day before
+    if(diffDays===1){
+      const key=p.id+'_1d_'+p.deadline;
+      if(!sent[key]){
+        notifyPush('🚨 Deadline TOMORROW!','📁 '+p.name+(p.client?' — '+p.client:'')+'\n⏰ '+fmtDate(p.deadline)+' — TOMORROW!','deadline1-'+p.id);
+        toast('🚨 Deadline TOMORROW: '+p.name,'','');
+        logActivity('🚨','Deadline reminder (1 day!) for '+p.name);
+        sent[key]=todayStr;ls_set(sentKey,sent);
+      }
+    }
+    
+    // Check deadline day
+    if(diffDays===0){
+      const key=p.id+'_0d_'+p.deadline;
+      if(!sent[key]){
+        notifyPush('🔴 DEADLINE TODAY!','📁 '+p.name+' — deadline is TODAY!','deadline0-'+p.id);
+        toast('🔴 DEADLINE TODAY: '+p.name,'','');
+        logActivity('🔴','Deadline DAY for '+p.name);
+        sent[key]=todayStr;ls_set(sentKey,sent);
+      }
+    }
+  }
+}
+
+// Run deadline check every 30 minutes when app is open
+setInterval(checkProjectDeadlines,30*60*1000);
+// Also run once at startup (after 10 seconds to let everything load)
+setTimeout(checkProjectDeadlines,10000);
+
+// ═══════════════════════════════════════════
+// TASKS
+// ═══════════════════════════════════════════
+function addTask(){const name=document.getElementById('fi-name').value.trim();const project=document.getElementById('fi-proj').value;const start=document.getElementById('fi-start').value;const end=document.getElementById('fi-end').value;const cat=document.getElementById('fi-cat').value;const note=document.getElementById('fi-note').value.trim();if(!name){document.getElementById('fi-name').focus();return;}if(!start){document.getElementById('fi-start').focus();return;}if(end&&end<start){toast('Deadline must be after start date','','');return;}myTasks.push({id:Date.now(),name,project,start,end,cat,note,status:'undone',assignedTo:null,assignedName:null});myTasks.sort((a,b)=>a.start.localeCompare(b.start));saveTasks();document.getElementById('fi-name').value='';document.getElementById('fi-note').value='';document.getElementById('fi-name').focus();render();renderDashboard();logActivity('📋','Added task: <strong>'+name+'</strong>'+(project?' ['+project+']':''));toast('+ "'+name+'"'+(project?' ['+project+']':''),'','ok');}
+function deleteTask(id){const t=myTasks.find(t=>t.id===id);myTasks=myTasks.filter(t=>t.id!==id);saveTasks();render();renderDashboard();if(t)logActivity('🗑','Deleted task: '+t.name);}
+function cycleStatus(id){const t=myTasks.find(t=>t.id===id);if(!t)return;const cycle={undone:'inprogress',inprogress:'done',done:'undone'};t.status=cycle[t.status]||'undone';if(t.status==='done')overdueSent.delete('o_'+id);saveTasks();render();renderDashboard();logActivity(t.status==='done'?'✅':'▶','Task "'+t.name+'" → '+t.status);}
+function openAssignTask(id){const t=myTasks.find(t=>t.id===id);if(!t)return;document.getElementById('assign-task-modal')._taskId=id;document.getElementById('assign-task-name').textContent='"'+t.name+'"'+(t.project?' — '+t.project:'');document.getElementById('at-member-name').value=t.assignedName||'';document.getElementById('at-phone').value='';document.getElementById('at-msg').value='';document.getElementById('at-status').style.display='none';document.getElementById('assign-task-modal').style.display='flex';}
+function closeAssignTask(){document.getElementById('assign-task-modal').style.display='none';}
+
+// ═══════════════════════════════════════════
+// RENDER TASKS
+// ═══════════════════════════════════════════
+function render(){const tl=document.getElementById('tl'),nm=nowM();document.getElementById('tc').textContent=myTasks.length;if(!myTasks.length){tl.innerHTML='<div class="empty-state"><span class="empty-icon">🎬</span><p>No tasks yet. Add your first task!</p></div>';updateStats();renderSidebarNext();return;}let html='',nowDone=false;myTasks.forEach(t=>{if(!nowDone&&t2m(t.start)>nm){const n=new Date();html+=`<div class="now-bar"><div class="now-line"></div><div class="now-lbl">▶ NOW ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}</div><div class="now-line"></div></div>`;nowDone=true;}html+=renderTask(t);});if(!nowDone){const n=new Date();html+=`<div class="now-bar"><div class="now-line"></div><div class="now-lbl">▶ NOW ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}</div><div class="now-line"></div></div>`;}tl.innerHTML=html;myTasks.forEach(t=>{const d=document.getElementById('x'+t.id);if(d)d.onclick=e=>{e.stopPropagation();deleteTask(t.id);};});updateStats();renderSidebarNext();const ov=myTasks.filter(t=>t.status!=='done'&&getStatus(t)==='overdue').length;const ovEl=document.getElementById('ov-lbl');ovEl.textContent=ov>0?ov+' OVERDUE':'';ovEl.style.display=ov>0?'block':'none';}
+function renderTask(t){const st=getStatus(t);const taskStatus=t.status||'undone';const sc=taskStatus==='done'?'s-done':st==='active'?'s-active':st==='soon'?'s-soon':st==='overdue'?'s-overdue':'';let badge='';if(st==='active'&&taskStatus!=='done')badge='<div class="t-badge active"><div class="adot"></div>IN PROGRESS</div>';if(st==='overdue'&&taskStatus!=='done')badge='<div class="t-badge overdue">🚨 DEADLINE MISSED</div>';const end2=t.end?' → '+fmtDate(t.end):'';const timeLabel='📅 '+fmtDate(t.start)+end2;let tmr='';if(taskStatus!=='done'){if(st==='active')tmr='<span class="t-timer" id="tmr'+t.id+'"></span>';else if(st==='overdue')tmr='<span class="t-timer ov" id="tmr'+t.id+'"></span>';else if(st==='soon'||st==='upcoming')tmr='<span class="t-timer cd" id="tmr'+t.id+'"></span>';}const statusLabels={undone:'○ Undone',inprogress:'▶ In Progress',done:'✓ Done'};const statusBtn=`<button class="status-btn ${taskStatus}" onclick="cycleStatus(${t.id})">${statusLabels[taskStatus]||'○ Undone'}</button>`;const assignedBadge=t.assignedName?`<span class="t-assigned${t.assignedTo===ME.userId?' me':''}">👤 ${t.assignedName}</span>`:'';const assignBtn=`<button class="btn-assign-task" onclick="openAssignTask(${t.id})" title="Assign">👤+</button>`;return`<div class="task c-${t.cat} ${sc}"><div class="t-body">${badge}<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><div class="t-name" style="${taskStatus==='done'?'text-decoration:line-through;opacity:0.5':''}">${t.name}</div><div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">${assignBtn}<button class="t-del" id="x${t.id}">✕</button></div></div><div class="t-meta" style="margin-top:5px;"><span class="t-time">${timeLabel}</span>${t.project?'<span class="t-proj">📁 '+t.project+'</span>':''}<span class="cpill c-${t.cat}">${CAT[t.cat]}</span>${assignedBadge}${tmr}</div><div style="margin-top:6px;">${statusBtn}</div>${t.note?'<div class="t-note">'+t.note+'</div>':''}</div></div>`;}
+function updateTimers(){const ns=nowS();myTasks.forEach(t=>{if(t.status==='done')return;const el=document.getElementById('tmr'+t.id);if(!el)return;const st=getStatus(t);if(st==='active')el.textContent='▶ '+fmtD(secSince(t.start));else if(st==='overdue'&&t.end){const[h,m]=t.end.split(':').map(Number);el.textContent='OVERDUE '+fmtD(ns-(h*3600+m*60));}else if(st==='soon'||st==='upcoming'){const[h,m]=t.start.split(':').map(Number);const d=(h*3600+m*60)-ns;if(d>0)el.textContent='⏳ '+fmtC(d);}});const active=myTasks.find(t=>t.status!=='done'&&getStatus(t)==='active');const ac=document.getElementById('active-card');if(active){ac.style.display='block';document.getElementById('el-name').textContent=active.name+(active.project?' ['+active.project+']':'');document.getElementById('el-time').textContent=fmtD(secSince(active.start));}else ac.style.display='none';const nc=document.getElementById('nc-el');if(nc){const nm=nowM();const next=myTasks.find(t=>t.status!=='done'&&t2m(t.start)>nm);if(next){const[h,m]=next.start.split(':').map(Number);const d=(h*3600+m*60)-ns;nc.textContent=d>0?fmtC(d):'NOW';nc.className='cdown-big'+(d<=600?' soon':'');}}}
+function renderSidebarNext(){const nm=nowM(),ns=nowS();const next=myTasks.find(t=>t.status!=='done'&&gst(t)!=='overdue'&&t2m(t.start)>nm);const el=document.getElementById('next-content');if(next){const[h,m]=next.start.split(':').map(Number);const d=(h*3600+m*60)-ns;el.innerHTML=`<div class="next-name">${next.name}</div>${next.project?'<div class="next-proj">📁 '+next.project+'</div>':''}<div class="next-sub">at ${next.start}${next.end?' → '+next.end:''}</div><div class="cdown-big${d<=600?' soon':''}" id="nc-el">${fmtC(d)}</div>`;}else el.innerHTML='<div class="no-next">'+(myTasks.find(t=>t.status!=='done')?'Task in progress 🎬':'All done today! 🎬')+'</div>';}
+function updateStats(){const total=myTasks.length,done=myTasks.filter(t=>t.status==='done').length,ov=myTasks.filter(t=>t.status!=='done'&&getStatus(t)==='overdue').length,rem=total-done,pct=total?Math.round(done/total*100):0;document.getElementById('s-done').textContent=done;document.getElementById('s-rem').textContent=rem;document.getElementById('s-ov').textContent=ov;document.getElementById('s-pct').textContent=pct+'%';document.getElementById('p-done').textContent=done+' done';document.getElementById('p-tot').textContent=total+' total';document.getElementById('pbar').style.width=pct+'%';}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function renderDashboard(){
+  try{
+  const totalTasks=myTasks.length, doneTasks=myTasks.filter(t=>t.status==='done').length;
+  const activeProj=projects.filter(p=>p.active).length;
+  const overdueTasks=myTasks.filter(t=>t.status!=='done'&&getStatus(t)==='overdue').length;
+  const totalMembers=new Set();projects.forEach(p=>(Array.isArray(p.members)?p.members:[]).forEach(m=>totalMembers.add(m.name.toLowerCase())));
+  const heroEl=document.getElementById('dash-hero');
+  heroEl.innerHTML=`
+    <div class="dash-card c-red"><div class="dc-lbl">Today's Tasks</div><div class="dc-val">${totalTasks}</div><div class="dc-sub">${doneTasks} completed</div><div class="dc-icon-bg">📋</div></div>
+    <div class="dash-card c-green"><div class="dc-lbl">Active Projects</div><div class="dc-val">${activeProj}</div><div class="dc-sub">${projects.length} total</div><div class="dc-icon-bg">📁</div></div>
+    <div class="dash-card c-orange"><div class="dc-lbl">Overdue</div><div class="dc-val" style="color:${overdueTasks?'var(--red)':'var(--green)'}">${overdueTasks}</div><div class="dc-sub">${overdueTasks?'need attention':'all on track'}</div><div class="dc-icon-bg">⏰</div></div>
+    <div class="dash-card c-blue"><div class="dc-lbl">Team Members</div><div class="dc-val">${totalMembers.size}</div><div class="dc-sub">across projects</div><div class="dc-icon-bg">👥</div></div>
+  `;
+  // Category chart
+  const catCounts={};myTasks.forEach(t=>{catCounts[t.cat]=(catCounts[t.cat]||0)+1;});
+  const maxCat=Math.max(1,...Object.values(catCounts));
+  const catsEl=document.getElementById('chart-cats');
+  catsEl.innerHTML='<div class="bar-chart">'+Object.keys(CAT).map(c=>{const n=catCounts[c]||0;const pct=Math.round(n/maxCat*100);return`<div class="bar-col"><div class="bar-val">${n}</div><div class="bar" style="height:${Math.max(pct,4)}%;background:${CAT_COLORS[c]}"></div><div class="bar-lbl">${CAT[c]}</div></div>`;}).join('')+'</div>';
+  // Project progress donut
+  const projEl=document.getElementById('chart-proj');
+  const projData=projects.filter(p=>p.active).slice(0,5).map(p=>{const tasks=Array.isArray(p.tasks)?p.tasks:[];const done=tasks.filter(t=>t.status==='done').length;return{name:p.name,done,total:tasks.length,pct:tasks.length?Math.round(done/tasks.length*100):0};});
+  if(!projData.length){projEl.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--grey2);font-size:0.82rem;">No active projects</div>';
+  }else{
+    let legendHtml='<div class="donut-legend">';
+    projData.forEach((p,i)=>{legendHtml+=`<div class="donut-leg-item"><div class="donut-leg-dot" style="background:${COLORS[i%COLORS.length]}"></div><div><div class="donut-leg-val">${p.pct}%</div><div class="donut-leg-lbl">${p.name} (${p.done}/${p.total})</div></div></div>`;});
+    legendHtml+='</div>';
+    // Simple SVG donut
+    const total=projData.reduce((s,p)=>s+Math.max(p.total,1),0);let offset=0;
+    let paths='';
+    projData.forEach((p,i)=>{const slice=Math.max(p.total,1)/total*100;const dashArray=`${slice*2.51327} ${251.327-slice*2.51327}`;const dashOffset=-offset*2.51327;paths+=`<circle cx="50" cy="50" r="40" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="8" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" opacity="${0.3+p.pct/100*0.7}"/>`;offset+=slice;});
+    projEl.innerHTML=`<div class="donut-wrap"><svg class="donut-svg" viewBox="0 0 100 100">${paths}<text x="50" y="48" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-size="14" font-weight="900">${projData.length}</text><text x="50" y="60" text-anchor="middle" fill="#9a9a9a" font-family="Barlow Condensed" font-size="6" letter-spacing="0.15em">PROJECTS</text></svg>${legendHtml}</div>`;
+  }
+  // Dashboard project cards
+  const dashProjEl=document.getElementById('dash-projects');
+  if(dashProjEl){
+    const activeProj=projects.filter(p=>p.active);
+    if(!activeProj.length){
+      dashProjEl.innerHTML='<div style="font-size:0.82rem;color:var(--grey2);font-style:italic;padding:12px 0;">No active projects. Click + New Project to start.</div>';
+    } else {
+      dashProjEl.innerHTML=activeProj.map(p=>{
+        const tasks=Array.isArray(p.tasks)?p.tasks:[];const done=tasks.filter(t=>t.status==='done').length;const pct=tasks.length?Math.round(done/tasks.length*100):0;
+        const stCount=stCountMembers(p);
+        return '<div class="proj-card" data-projid="'+p.id+'" style="cursor:pointer;margin-bottom:8px;">'+
+          '<div class="proj-card-header" style="padding:12px 16px;">'+
+            '<div class="proj-info">'+
+              '<div class="proj-name" style="font-size:0.92rem;">'+p.name+'</div>'+
+              '<div class="proj-meta">'+
+                (p.client?'<span class="proj-client">'+p.client+'</span>':'')+
+                (p.projectDate?'<span style="font-size:0.65rem;color:var(--orange);">📅 '+fmtDate(p.projectDate)+'</span>':'')+
+                (stCount?'<span style="font-size:0.65rem;color:var(--red);">🎬 '+stCount+'</span>':'')+
+                (tasks.length?'<span style="font-size:0.65rem;color:var(--grey2);">📋 '+done+'/'+tasks.length+'</span>':'')+
+              '</div>'+
+            '</div>'+
+            (tasks.length?'<div style="width:50px;"><div class="pbar-bg" style="margin:0;height:4px;"><div class="pbar-fill" style="width:'+pct+'%"></div></div></div>':'')+
+            '<span style="color:var(--grey3);font-size:1rem;">→</span>'+
+          '</div>'+
+        '</div>';
+      }).join('');
+    }
+  }
+  // Activity feed
+  const afEl=document.getElementById('activity-list');
+  if(!activityLog.length){afEl.innerHTML='<div class="af-item"><div class="af-icon">📝</div><div class="af-body"><div class="af-text">No activity yet. Start adding tasks and projects!</div></div></div>';}
+  else{afEl.innerHTML=activityLog.slice(0,10).map(a=>`<div class="af-item"><div class="af-icon">${a.icon}</div><div class="af-body"><div class="af-text">${a.text}</div><div class="af-time">${timeAgo(a.ts)}</div></div></div>`).join('');}
+  }catch(err){console.error('renderDashboard error:',err);}
+}
+
+// ═══════════════════════════════════════════
+// TEAM
+// ═══════════════════════════════════════════
+function renderTeam(){
+  const grid=document.getElementById('team-grid');if(!grid)return;
+  // Collect all people across all active projects
+  const peopleMap=new Map(); // key=name.toLowerCase(), val={name,role,phone,email,projects:[{projName,projId,role,tasks:[]}]}
+  
+  projects.filter(p=>p.active).forEach(p=>{
+    // Members (producers)
+    const members=Array.isArray(p.members)?p.members:[];
+    members.forEach(m=>{
+      const key=(m.name||'').toLowerCase();
+      if(!key)return;
+      if(!peopleMap.has(key))peopleMap.set(key,{name:m.name,phone:m.phone||'',email:m.email||'',projects:[]});
+      const person=peopleMap.get(key);
+      if(!person.phone&&m.phone)person.phone=m.phone;
+      if(!person.email&&m.email)person.email=m.email;
+      // Find tasks assigned to this person
+      const tasks=(Array.isArray(p.tasks)?p.tasks:[]).filter(t=>t.assignedTo&&t.assignedTo.toLowerCase()===key);
+      person.projects.push({projName:p.name,projId:p.id,role:m.role||'Member',tasks:tasks,isShootingTeam:false});
+    });
+    // Shooting team
+    if(p.shootingTeam&&typeof p.shootingTeam==='object'){
+      ST_CATEGORIES.forEach(cat=>{
+        const data=p.shootingTeam[cat.id];if(!data||typeof data!=='object')return;
+        const roles=data.roles&&typeof data.roles==='object'?data.roles:{};
+        const generic=Array.isArray(data.generic)?data.generic:[];
+        Object.entries(roles).forEach(([role,rd])=>{
+          if(!rd||!rd.name)return;
+          const key=rd.name.toLowerCase();
+          if(!peopleMap.has(key))peopleMap.set(key,{name:rd.name,phone:rd.phone||'',email:'',projects:[]});
+          const person=peopleMap.get(key);
+          if(!person.phone&&rd.phone)person.phone=rd.phone;
+          // Check not already added for this project
+          if(!person.projects.find(pp=>pp.projId===p.id&&pp.role===role)){
+            const tasks=(Array.isArray(p.tasks)?p.tasks:[]).filter(t=>t.assignedTo&&t.assignedTo.toLowerCase()===key);
+            person.projects.push({projName:p.name,projId:p.id,role:role,tasks:tasks,isShootingTeam:true});
+          }
+        });
+        generic.forEach(g=>{
+          if(!g||!g.name)return;
+          const key=g.name.toLowerCase();
+          if(!peopleMap.has(key))peopleMap.set(key,{name:g.name,phone:g.phone||'',email:'',projects:[]});
+          const person=peopleMap.get(key);
+          if(!person.phone&&g.phone)person.phone=g.phone;
+          if(!person.projects.find(pp=>pp.projId===p.id&&pp.role===cat.label)){
+            const tasks=(Array.isArray(p.tasks)?p.tasks:[]).filter(t=>t.assignedTo&&t.assignedTo.toLowerCase()===key);
+            person.projects.push({projName:p.name,projId:p.id,role:cat.label,tasks:tasks,isShootingTeam:true});
+          }
+        });
+      });
+    }
+  });
+  
+  const people=Array.from(peopleMap.values()).sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('team-cnt').textContent=people.length;
+  
+  if(!people.length){grid.innerHTML='<div class="proj-empty"><span class="proj-empty-icon">👥</span><p>No team members yet. Add members to projects first.</p></div>';return;}
+  
+  const today=new Date().toISOString().slice(0,10);
+  grid.innerHTML=people.map(person=>{
+    const color=ucolor(person.name);
+    let totalTasks=0,doneTasks=0,overdueTasks=0;
+    person.projects.forEach(pp=>{
+      pp.tasks.forEach(t=>{
+        totalTasks++;
+        if(t.status==='done')doneTasks++;
+        else if(t.deadline&&t.deadline<today)overdueTasks++;
+      });
+    });
+    const pct=totalTasks?Math.round(doneTasks/totalTasks*100):0;
+    
+    // Project cards for this person
+    const projHtml=person.projects.map(pp=>{
+      const taskHtml=pp.tasks.length?pp.tasks.map(t=>{
+        const isDone=t.status==='done';
+        const isOverdue=!isDone&&t.deadline&&t.deadline<today;
+        const cls=isDone?'done':isOverdue?'ov':t.status==='inprogress'?'act':'';
+        const icon=isDone?'✓ ':isOverdue?'🚨 ':t.status==='inprogress'?'▶ ':'○ ';
+        return '<div class="mt '+cls+'"><span class="mt-n">'+icon+t.name+'</span>'+(t.deadline?'<span class="mt-t">'+(isOverdue?'⚠️ ':'')+fmtDate(t.deadline)+'</span>':'')+'</div>';
+      }).join(''):'<div style="font-size:0.72rem;color:var(--grey3);padding:4px 0;">No tasks assigned</div>';
+      
+      return '<div style="margin-top:8px;padding:8px 10px;background:var(--b4);border-left:2px solid var(--red);">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;">'+
+          '<span style="font-size:0.78rem;font-weight:700;">📁 '+pp.projName+'</span>'+
+          '<span style="font-size:0.65rem;color:var(--grey2);">'+(pp.isShootingTeam?'🎬 ':'👤 ')+pp.role+'</span>'+
+        '</div>'+taskHtml+'</div>';
+    }).join('');
+    
+    return '<div class="mc" style="border-top-color:'+color+'">'+
+      '<div class="mc-head">'+
+        '<div class="mc-av" style="background:'+color+'">'+initials(person.name)+'</div>'+
+        '<div>'+
+          '<div class="mc-name">'+person.name+'</div>'+
+          '<div class="mc-role">'+
+            (person.phone?'📱 '+person.phone+' ':'')+(person.email?'✉️ '+person.email:'')+
+            ' · '+person.projects.length+' project'+(person.projects.length>1?'s':'')+
+            (totalTasks?' · '+doneTasks+'/'+totalTasks+' tasks':'')+
+            (overdueTasks?' · <span style="color:var(--red)">'+overdueTasks+' overdue</span>':'')+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      (totalTasks?'<div class="mc-bar-bg"><div class="mc-bar" style="width:'+pct+'%;background:'+color+'"></div></div>':'')+
+      projHtml+
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// PROJECTS
+// ═══════════════════════════════════════════
+function refreshProjDropdown(){const sel=document.getElementById('fi-proj');if(!sel)return;const cur=sel.value;sel.innerHTML='<option value="">📁 No project</option>';projects.filter(p=>p.active).forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent='📁 '+p.name+(p.client?' — '+p.client:'');sel.appendChild(o);});if(cur)sel.value=cur;}
+let _syncTimer=null;
+function saveProjects(){ls_set('laf_projects',projects);refreshProjDropdown();refreshFinProjDropdown();if(CFG.sheetDbUrl){clearTimeout(_syncTimer);_syncTimer=setTimeout(()=>{sheetPost('saveAllProjects',{projects}).catch(e=>console.error('Auto-sync:',e));},3000);}}
+
+// ═══════ MEMBER PICKER (project creation) ═══════
+let mpPending = []; // {name, role, email?, isInvite?}
+
+function getKnownContacts(){
+  const map = new Map();
+  // From all project members
+  projects.forEach(p=>{
+    (Array.isArray(p.members)?p.members:[]).forEach(m=>{
+      const key = m.name.toLowerCase();
+      if(!map.has(key)) map.set(key, {name:m.name, role:m.role, id:m.id});
+    });
+  });
+  // From registered users
+  const users = ls_get('laf_users')||{};
+  Object.values(users).forEach(u=>{
+    if(u.userId === ME.userId) return; // skip self
+    const key = u.name.toLowerCase();
+    if(!map.has(key)) map.set(key, {name:u.name, role:u.role||'Other', id:u.userId, email:u.email, phone:u.phone});
+  });
+  return Array.from(map.values());
+}
+
+// Member picker functions (disabled — using simple modal now)
+function renderMPicker(){}
+function mpToggleKnown(){}
+function mpAddNew(){}
+function mpInvite(){}
+function mpRemove(){}
+
+function addProject(){
+  const nameEl=document.getElementById('new-proj-name');
+  const name=nameEl?nameEl.value.trim():'';
+  if(!name){if(nameEl)nameEl.focus();return;}
+  if(projects.find(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Project already exists','','');return;}
+  const gv=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
+  const client=gv('new-proj-client');
+  const projectDate=gv('new-proj-date');
+  const deadline=gv('new-proj-deadline');
+  const note=gv('new-proj-note');
+  const driveLink=gv('new-proj-drive');
+  const budget=parseFloat(gv('new-proj-budget'))||0;
+  const proj={id:Date.now(),name,client,projectDate,deadline,note,driveLink,budget,active:true,members:[],tasks:[]};
+  projects.push(proj);
+  saveProjects();
+  // Reset & close
+  ['new-proj-name','new-proj-client','new-proj-drive','new-proj-note','new-proj-budget','new-proj-deadline','new-proj-date'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  closeNewProject();
+  renderProjects();renderDashboard();
+  logActivity('📁','Created project: <strong>'+name+'</strong>');
+  toast('✅ Project "'+name+'" created','','ok');
+  openProjectDetail(proj.id);
+}
+function toggleProject(id){const p=projects.find(p=>p.id===id);if(p){p.active=!p.active;saveProjects();renderProjects();renderDashboard();}}
+function deleteProject(id){const p=projects.find(p=>p.id===id);if(!p)return;if(!confirm('Delete project "'+p.name+'"?'))return;projects=projects.filter(p=>p.id!==id);saveProjects();renderProjects();renderDashboard();}
+function toggleExpandProject(id){const card=document.getElementById('pcard-'+id);if(card)card.classList.toggle('expanded');}
+function addMember(projId){const p=projects.find(p=>p.id===projId);if(!p)return;if(!p.members)p.members=[];const nameEl=document.getElementById('pm-name-'+projId);const roleEl=document.getElementById('pm-role-'+projId);const name=nameEl.value.trim();if(!name)return;p.members.push({id:Date.now(),name,role:roleEl.value,phone:'',email:'',notifiedProject:false});saveProjects();renderProjects();toast('👤 '+name+' added','','ok');}
+async function addMemberFull(projId){
+  const p=projects.find(p=>p.id===projId);if(!p)return;
+  if(!p.members)p.members=[];
+  const nameEl=document.getElementById('pm-name-'+projId);
+  const roleEl=document.getElementById('pm-role-'+projId);
+  const phoneEl=document.getElementById('pm-phone-'+projId);
+  const emailEl=document.getElementById('pm-email-'+projId);
+  const name=nameEl.value.trim();
+  if(!name){toast('Enter a name','','');return;}
+  const role=roleEl.value;
+  const phone=phoneEl?phoneEl.value.trim():'';
+  const email=emailEl?emailEl.value.trim():'';
+  const member={id:Date.now(),name,role,phone,email,notifiedProject:false};
+  p.members.push(member);
+  saveProjects();
+  // Send WhatsApp notification
+  if(phone && CFG.workerUrl){
+    const shootDate=p.projectDate?fmtDate(p.projectDate):'TBD';
+    const msg=`🎬 LUCA'S ART FILM\n\nHi ${name}!\n\nYou've been added to:\n📁 *${p.name}*${p.client?'\n🤝 Client: '+p.client:''}${p.projectDate?'\n📅 Shoot: '+shootDate:''}${p.deadline?'\n⏰ Deadline: '+fmtDate(p.deadline):''}\n👤 Role: *${role}*\n\n— ${ME.name}`;
+    toast('📱 Sending WhatsApp to '+name+'...','','');
+    const ok=await sendWA(phone,msg);
+    if(ok){member.notifiedProject=true;saveProjects();toast('✅ '+name+' notified via WhatsApp','','ok');}
+    else toast('⚠️ '+name+' added but WhatsApp failed','Check Twilio + Worker','warn');
+  } else if(phone && !CFG.workerUrl){
+    toast('👤 '+name+' added — configure Worker URL to notify via WhatsApp','','warn');
+  } else {
+    toast('👤 '+name+' added','','ok');
+  }
+  logActivity('👤','Added '+name+' ('+role+') to '+p.name);
+  notifyPush('New Team Member','👤 '+name+' ('+role+') added to '+p.name,'member-'+member.id);
+  openProjectDetail(projId);
+}
+function removeMember(projId,memberId){const p=projects.find(p=>p.id===projId);if(!p)return;p.members=(Array.isArray(p.members)?p.members:[]).filter(m=>m.id!==memberId);saveProjects();renderProjects();}
+function addProjTask(projId){const p=projects.find(p=>String(p.id)===String(projId));if(!p)return;if(!p.tasks)p.tasks=[];const nameEl=document.getElementById('pt-name-'+projId);const assignEl=document.getElementById('pt-assign-'+projId);const deadlineEl=document.getElementById('pt-deadline-'+projId);const name=nameEl?nameEl.value.trim():'';if(!name)return;const assignedTo=assignEl?assignEl.value:'';const deadline=deadlineEl?deadlineEl.value:'';const task={id:Date.now(),name,assignedTo,deadline,status:'undone'};p.tasks.push(task);saveProjects();renderProjects();renderMyTasks();renderDashboard();if(nameEl)nameEl.value='';if(deadlineEl)deadlineEl.value='';
+  // Notify assignee via WhatsApp if possible
+  if(assignedTo&&CFG.workerUrl){
+    let phone='';
+    const members=Array.isArray(p.members)?p.members:[];
+    const m=members.find(m=>m.name&&m.name.toLowerCase()===assignedTo.toLowerCase());
+    if(m&&m.phone)phone=m.phone;
+    if(!phone&&p.shootingTeam){try{ST_CATEGORIES.forEach(cat=>{const data=p.shootingTeam[cat.id];if(!data)return;Object.values(data.roles||{}).forEach(rd=>{if(rd.name&&rd.name.toLowerCase()===assignedTo.toLowerCase()&&rd.phone)phone=rd.phone;});(data.generic||[]).forEach(g=>{if(g.name&&g.name.toLowerCase()===assignedTo.toLowerCase()&&g.phone)phone=g.phone;});});}catch(e){}}
+    if(phone){sendWA(phone,'🎬 LUCA\'S ART FILM\n\nHi '+assignedTo+'!\n\nNew task assigned to you:\n📋 *'+name+'*\n📁 Project: *'+p.name+'*'+(deadline?'\n⏰ Deadline: '+fmtDate(deadline):'')+'\n\n— '+ME.name);}
+  }
+  logActivity('📋','Task "'+name+'" assigned to '+(assignedTo||'unassigned')+' on '+p.name);
+  if(assignedTo)notifyPush('New Task Assigned','📋 '+name+' → '+assignedTo+'\n📁 '+p.name+(deadline?' | ⏰ '+fmtDate(deadline):''),'task-'+task.id);
+}
+function cycleProjTaskStatus(projId,taskId){const p=projects.find(p=>String(p.id)===String(projId));if(!p)return;const t=(Array.isArray(p.tasks)?p.tasks:[]).find(t=>String(t.id)===String(taskId));if(!t)return;const cycle={undone:'inprogress',inprogress:'done',done:'undone'};t.status=cycle[t.status]||'undone';saveProjects();renderProjects();renderMyTasks();renderDashboard();if(t.status==='done')notifyPush('Task Completed ✅','"'+t.name+'" is done!\n📁 '+p.name+(t.assignedTo?' — '+t.assignedTo:''),'taskdone-'+t.id);}
+function deleteProjTask(projId,taskId){const p=projects.find(p=>p.id===projId);if(!p)return;p.tasks=(Array.isArray(p.tasks)?p.tasks:[]).filter(t=>t.id!==taskId);saveProjects();renderProjects();renderMyTasks();}
+function renderProjects(){
+  try{
+  const list=document.getElementById('proj-list');if(!list)return;
+  const cntEl=document.getElementById('proj-cnt');if(cntEl)cntEl.textContent=projects.filter(p=>p.active).length;
+  if(!projects.length){list.innerHTML='<div class="proj-empty"><span class="proj-empty-icon">📁</span><p>No projects yet. Click <strong>+ New Project</strong> to create one.</p></div>';return;}
+  const today=new Date().toISOString().slice(0,10);
+  list.innerHTML=[...projects].sort((a,b)=>(b.active?1:0)-(a.active?1:0)).map(p=>{
+    const expired=p.deadline&&p.deadline<today;
+    const tasks=Array.isArray(p.tasks)?p.tasks:[];const doneTasks=tasks.filter(t=>t.status==='done').length;
+    const pct=tasks.length?Math.round(doneTasks/tasks.length*100):0;
+    const stCount=stCountMembers(p);
+    return '<div class="proj-card '+(p.active?'':'inactive')+'" data-projid="'+p.id+'" style="cursor:pointer;">'+
+      '<div class="proj-card-header">'+
+        '<div class="proj-info">'+
+          '<div class="proj-name">'+p.name+'</div>'+
+          '<div class="proj-meta">'+
+            (p.client?'<span class="proj-client">'+p.client+'</span>':'')+
+            (p.projectDate?'<span class="proj-deadline">📅 '+fmtDate(p.projectDate)+'</span>':'')+
+            (p.deadline?'<span class="proj-deadline'+(expired?' expired':'')+'">⏰ '+fmtDate(p.deadline)+(expired?' EXPIRED':'')+'</span>':'')+
+            '<span class="proj-status '+(p.active?'on':'off')+'">'+(p.active?'● ACTIVE':'○ INACTIVE')+'</span>'+
+            (p.budget?'<span style="font-size:0.68rem;color:var(--green);">💰 '+fmtMoney(p.budget)+'</span>':'')+
+            (stCount?'<span style="font-size:0.68rem;color:var(--red);">🎬 '+stCount+' crew</span>':'')+
+            (tasks.length?'<span style="font-size:0.68rem;color:var(--grey2);">📋 '+doneTasks+'/'+tasks.length+' ('+pct+'%)</span>':'')+
+          '</div>'+
+        '</div>'+
+        '<span style="color:var(--grey3);font-size:1rem;padding:0 4px;">→</span>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  }catch(err){console.error('renderProjects error:',err);const list=document.getElementById('proj-list');if(list)list.innerHTML='<p style="color:var(--red);padding:12px;">Error loading projects. Check console.</p>';}
+}
+
+// ═══════ NEW PROJECT MODAL ═══════
+function openNewProject(){
+  document.getElementById('new-proj-modal').style.display='flex';
+  document.getElementById('new-proj-name').value='';
+  document.getElementById('new-proj-client').value='';
+  document.getElementById('new-proj-budget').value='';
+  document.getElementById('new-proj-date').value='';
+  document.getElementById('new-proj-deadline').value='';
+  document.getElementById('new-proj-drive').value='';
+  document.getElementById('new-proj-note').value='';
+  setTimeout(()=>document.getElementById('new-proj-name').focus(),100);
+}
+function closeNewProject(){document.getElementById('new-proj-modal').style.display='none';}
+
+// ═══════ PROJECT DETAIL VIEW ═══════
+function openProjectDetail(id){
+  const p=projects.find(p=>String(p.id)===String(id));
+  if(!p){console.error('Project not found:',id);toast('Project not found','','');return;}
+  try{renderProjectDetailContent(p);}catch(err){console.error('Render error:',err);document.getElementById('proj-detail-content').innerHTML='<p style="color:var(--red)">Error loading project: '+err.message+'</p>';}
+  showView('project-detail');
+}
+
+function renderProjectDetailContent(p){
+  const el=document.getElementById('proj-detail-content');if(!el)return;
+  const today=new Date().toISOString().slice(0,10);
+  const expired=p.deadline&&p.deadline<today;
+  const tasks=Array.isArray(p.tasks)?p.tasks:[];
+  const members=Array.isArray(p.members)?p.members:[];
+  const doneTasks=tasks.filter(t=>t&&t.status==='done').length;
+  const pct=tasks.length?Math.round(doneTasks/tasks.length*100):0;
+  let stCount=0;try{stCount=stCountMembers(p);}catch(e){stCount=0;}
+  // Collect all assignable people (members + shooting team)
+  const allPeople=new Map();
+  members.forEach(m=>{if(m.name)allPeople.set(m.name.toLowerCase(),m.name+' ('+m.role+')');});
+  if(p.shootingTeam&&typeof p.shootingTeam==='object'){try{ST_CATEGORIES.forEach(cat=>{const data=p.shootingTeam[cat.id];if(!data||typeof data!=='object')return;const roles=data.roles&&typeof data.roles==='object'?data.roles:{};Object.entries(roles).forEach(([role,rd])=>{if(rd&&rd.name&&!allPeople.has(rd.name.toLowerCase()))allPeople.set(rd.name.toLowerCase(),rd.name+' ('+role+')');});const generic=Array.isArray(data.generic)?data.generic:[];generic.forEach(g=>{if(g&&g.name&&!allPeople.has(g.name.toLowerCase()))allPeople.set(g.name.toLowerCase(),g.name+' ('+cat.label+')');});});}catch(e){}}
+  const memberOptions=allPeople.size?'<option value="">— assign —</option>'+Array.from(allPeople.entries()).map(([k,label])=>'<option value="'+label.split(' (')[0]+'">'+label+'</option>').join(''):'<option value="">— add members first —</option>';
+  // Shooting team summary
+  let stSummary='';
+  try{
+  if(p.shootingTeam && typeof p.shootingTeam==='object'){
+    let stPeople=[];
+    ST_CATEGORIES.forEach(cat=>{
+      const data=p.shootingTeam[cat.id];if(!data||typeof data!=='object')return;
+      const roles=data.roles&&typeof data.roles==='object'?data.roles:{};
+      const generic=Array.isArray(data.generic)?data.generic:[];
+      Object.entries(roles).forEach(([role,rd])=>{ if(rd&&rd.name) stPeople.push({name:rd.name,role,icon:cat.icon,notified:rd.notified}); });
+      generic.forEach(g=>{ if(g&&g.name) stPeople.push({name:g.name,role:cat.label,icon:cat.icon,notified:g.notified}); });
+    });
+    if(stPeople.length) stSummary=stPeople.map(m=>'<div class="member-chip"><span style="margin-right:2px;">'+m.icon+'</span><span class="mc-name">'+m.name+'</span><span class="mc-role">'+m.role+'</span>'+(m.notified?'<span style="font-size:0.65rem;">✅</span>':'<span style="font-size:0.65rem;color:var(--grey3);">○</span>')+'</div>').join('');
+  }
+  }catch(e){console.error('ST summary error:',e);stSummary='';}
+  // Members list with full contact info
+  let membersListHtml='<div style="font-size:0.82rem;color:var(--grey2);font-style:italic;padding:8px 0;">No members yet — add your team below</div>';
+  try{
+  if(members.length){
+    membersListHtml=members.map(m=>{
+      const mName=m.name||'Unknown';const mRole=m.role||'';const mId=m.id||0;const mPhone=m.phone||'';const mEmail=m.email||'';
+      return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--b4);border:1px solid var(--border);border-left:2px solid '+ucolor(mId)+';margin-bottom:5px;">'+
+        '<div class="mc-av" style="background:'+ucolor(mId)+';width:30px;height:30px;font-size:0.68rem;">'+initials(mName)+'</div>'+
+        '<div style="flex:1;min-width:0;">'+
+          '<div style="font-size:0.85rem;font-weight:600;">'+mName+'</div>'+
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;">'+
+            '<span style="font-size:0.7rem;color:var(--grey2);">'+mRole+'</span>'+
+            (mPhone?'<span style="font-size:0.68rem;color:var(--cyan);">📱 '+mPhone+'</span>':'')+
+            (mEmail?'<span style="font-size:0.68rem;color:var(--blue);">✉️ '+mEmail+'</span>':'')+
+          '</div>'+
+        '</div>'+
+        (m.notifiedProject?'<span style="font-size:0.75rem;">✅</span>':'<span style="font-size:0.75rem;color:var(--grey3);">○</span>')+
+        '<button class="st-gm-del" onclick="removeMember('+p.id+','+mId+');openProjectDetail('+p.id+');">✕</button>'+
+      '</div>';
+    }).join('');
+  }
+  }catch(e){console.error('Members list error:',e);}
+  // Role options
+  const roleOpts='<option>Producer</option><option>Producer Assistant</option><option>Producer Coordinator</option>';
+
+  el.innerHTML=`
+    <div style="background:var(--b3);border:1px solid var(--border);border-top:3px solid var(--red);padding:20px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">${p.name}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;align-items:center;">
+            ${p.client?'<span style="font-size:0.85rem;color:var(--grey);">🤝 '+p.client+'</span>':''}
+            ${p.projectDate?'<span style="font-size:0.82rem;color:var(--orange);">📅 Shoot: '+fmtDate(p.projectDate)+'</span>':''}
+            ${p.deadline?'<span style="font-size:0.82rem;color:'+(expired?'var(--red2)':'var(--grey)')+';">⏰ Deadline: '+fmtDate(p.deadline)+(expired?' — EXPIRED':'')+'</span>':''}
+            ${p.budget?'<span style="font-size:0.82rem;color:var(--green);">💰 '+fmtMoney(p.budget)+'</span>':''}
+            <span class="proj-status ${p.active?'on':'off'}" style="font-size:0.72rem;">${p.active?'● ACTIVE':'○ INACTIVE'}</span>
+          </div>
+          ${p.note?'<div style="font-size:0.82rem;color:var(--grey2);margin-top:8px;padding:8px 10px;background:var(--b4);border-left:2px solid var(--grey3);line-height:1.5;">'+p.note+'</div>':''}
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+          <button class="btn-st-open" onclick="openShootingTeam(${p.id})">🎬 Shooting Team${stCount?' ('+stCount+')':''}</button>
+          <a class="btn-drive-sm" href="https://drive.google.com/drive/folders/1oMadQ4MElr1UNrukH4TmxbksSPkpAO1i?usp=sharing" target="_blank">☁️ Drive</a>
+          <a class="btn-drive-sm" href="https://drive.google.com/drive/folders/1xikhOvzKY77lYu2BW9AoLWn6jkvJq07h?usp=share_link" target="_blank">📂 Brief</a>
+          <button class="btn-toggle ${p.active?'on':''}" onclick="toggleProject(${p.id});openProjectDetail(${p.id});">${p.active?'Deactivate':'Activate'}</button>
+          <button class="btn-del-proj" onclick="if(confirm('Delete project?')){deleteProject(${p.id});showView('projects');}">✕</button>
+        </div>
+      </div>
+    </div>
+    ${stSummary?'<div style="margin-bottom:20px;"><div class="stitle" style="margin-bottom:8px;">🎬 Shooting Team — <em>'+stCount+'</em> members</div><div style="display:flex;flex-wrap:wrap;gap:6px;">'+stSummary+'</div></div>':''}
+    ${tasks.length?'<div style="margin-bottom:20px;"><div class="pbar-bg"><div class="pbar-fill" style="width:'+pct+'%"></div></div><div class="pbar-lbl"><span>'+doneTasks+' done</span><span>'+tasks.length+' total — '+pct+'%</span></div></div>':''}
+    <div style="margin-bottom:24px;">
+      <div class="stitle" style="margin-bottom:8px;">📋 Tasks <em>${tasks.length}</em></div>
+      ${tasks.length?tasks.map(t=>{const isDone=t.status==='done';const isOv=!isDone&&t.deadline&&t.deadline<today;return '<div class="ptask '+(isDone?'done-task':t.status==='inprogress'?'inprogress-task':(isOv?'overdue-task':''))+'"><span class="ptask-name '+(isDone?'done-text':'')+'">'+t.name+'</span>'+(t.assignedTo?'<span class="ptask-tag">👤 '+t.assignedTo+'</span>':'')+(t.deadline?'<span class="ptask-tag" style="color:'+(isOv?'var(--red)':'var(--grey2)')+';">⏰ '+fmtDate(t.deadline)+(isOv?' OVERDUE':'')+'</span>':'')+'<button class="ptask-status '+t.status+'" onclick="cycleProjTaskStatus('+p.id+','+t.id+');openProjectDetail('+p.id+');">'+(isDone?'✓ Done':t.status==='inprogress'?'▶ In Progress':'○ Undone')+'</button><button class="ptask-del" onclick="deleteProjTask('+p.id+','+t.id+');openProjectDetail('+p.id+');">✕</button></div>';}).join(''):'<div style="font-size:0.82rem;color:var(--grey2);font-style:italic;">No tasks yet</div>'}
+      <div class="add-ptask-row" style="margin-top:8px;">
+        <input type="text" id="pt-name-${p.id}" placeholder="Task name..." style="flex:2;" onkeydown="if(event.key==='Enter'){addProjTask(${p.id});openProjectDetail(${p.id});}" />
+        <select id="pt-assign-${p.id}">${memberOptions}</select>
+        <input type="date" id="pt-deadline-${p.id}" style="width:140px;" title="Task deadline" />
+        <button class="btn-add-sm" onclick="addProjTask(${p.id});openProjectDetail(${p.id});">+ Task</button>
+      </div>
+    </div>
+    <div style="margin-bottom:24px;">
+      <div class="stitle" style="margin-bottom:8px;">👥 Members <em>${members.length}</em></div>
+      ${membersListHtml}
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:flex-end;">
+        <div style="flex:1;min-width:120px;"><label style="font-size:0.55rem;color:var(--grey3);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:3px;">Name</label><input type="text" id="pm-name-${p.id}" placeholder="Name..." style="width:100%" onkeydown="if(event.key==='Enter'){addMemberFull(${p.id});}" /></div>
+        <div style="width:140px;"><label style="font-size:0.55rem;color:var(--grey3);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:3px;">Role</label><select id="pm-role-${p.id}" style="width:100%">${roleOpts}</select></div>
+        <div style="width:145px;"><label style="font-size:0.55rem;color:var(--grey3);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:3px;">📱 Phone</label><input type="tel" id="pm-phone-${p.id}" placeholder="+40..." style="width:100%" /></div>
+        <div style="width:160px;"><label style="font-size:0.55rem;color:var(--grey3);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:3px;">✉️ Email</label><input type="email" id="pm-email-${p.id}" placeholder="email..." style="width:100%" /></div>
+        <button class="btn-add-sm" onclick="addMemberFull(${p.id});" style="align-self:flex-end;">+ Add & Notify</button>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+// MY TASKS
+// ═══════════════════════════════════════════
+function renderMyTasks(){const el=document.getElementById('mytasks-list');if(!el)return;const myName=ME?ME.name:'';let total=0,done=0,html='';if(myTasks&&myTasks.length){total+=myTasks.length;done+=myTasks.filter(t=>t.status==='done').length;html+=`<div class="mytask-proj-group"><div class="mytask-proj-header">📋 My Schedule — Today <span style="color:var(--grey2)">${myTasks.length}</span></div>${myTasks.map(t=>{const ts=t.status||'undone';return`<div class="mytask-item ${ts==='done'?'done-task':ts==='inprogress'?'inprogress-task':''}"><span class="mytask-name ${ts==='done'?'done-text':''}">${t.name}</span>${t.project?'<span class="ptask-tag">📁 '+t.project+'</span>':''}<span style="font-size:0.68rem;color:var(--grey2);">📅 ${fmtDate(t.start)}${t.end?' → '+fmtDate(t.end):''}</span><button class="ptask-status ${ts}" onclick="cycleStatus(${t.id})">${ts==='done'?'✓ Done':ts==='inprogress'?'▶ In Progress':'○ Undone'}</button></div>`;}).join('')}</div>`;}projects.forEach(p=>{const assigned=(Array.isArray(p.tasks)?p.tasks:[]).filter(t=>t.assignedTo&&myName&&t.assignedTo.toLowerCase()===myName.toLowerCase());if(!assigned.length)return;total+=assigned.length;done+=assigned.filter(t=>t.status==='done').length;html+=`<div class="mytask-proj-group"><div class="mytask-proj-header">📁 ${p.name}${p.client?' — '+p.client:''} <span style="color:var(--grey2)">${assigned.length}</span></div>${assigned.map(t=>{const ts=t.status||'undone';return`<div class="mytask-item ${ts==='done'?'done-task':ts==='inprogress'?'inprogress-task':''}"><span class="mytask-name ${ts==='done'?'done-text':''}">${t.name}</span><button class="ptask-status ${ts}" onclick="cycleProjTaskStatus(${p.id},${t.id})">${ts==='done'?'✓ Done':ts==='inprogress'?'▶ In Progress':'○ Undone'}</button></div>`;}).join('')}</div>`;});if(!html)html='<div class="proj-empty"><span class="proj-empty-icon">✅</span>No tasks assigned to you yet.</div>';const pct=total?Math.round(done/total*100):0;const cntEl=document.getElementById('mytasks-cnt');if(cntEl)cntEl.textContent=total+' tasks — '+done+' done ('+pct+'%)';el.innerHTML=html;}
+
+// ═══════════════════════════════════════════
+// TIMELINE
+// ═══════════════════════════════════════════
+function renderTimeline(){
+  const container=document.getElementById('timeline-container');
+  const year=new Date().getFullYear();
+  const currentMonth=new Date().getMonth();
+  const currentDay=new Date().getDate();
+  document.getElementById('tl-year').textContent=year;
+  const activeProj=projects.filter(p=>p.active||p.projectDate||p.deadline);
+  if(!activeProj.length){container.innerHTML='<div class="proj-empty"><span class="proj-empty-icon">📐</span><p>No projects with dates. Add shoot dates or deadlines in Projects.</p></div>';return;}
+  let html='<div class="timeline-grid"><div class="tl-months" style="padding-left:180px;">';
+  MONTHS.forEach((m,i)=>{html+=`<div class="tl-month${i===currentMonth?' current':''}">${m}</div>`;});
+  html+='</div>';
+  // Today line position
+  const yearStart=new Date(year,0,1).getTime();
+  const yearEnd=new Date(year,11,31).getTime();
+  const yearDur=yearEnd-yearStart;
+  activeProj.forEach((p,pi)=>{
+    const startDate=p.projectDate?new Date(p.projectDate):null;
+    const endDate=p.deadline?new Date(p.deadline):null;
+    if(!startDate&&!endDate)return;
+    const s=startDate||endDate;
+    const e=endDate||new Date(s.getTime()+7*86400000);
+    const sPos=Math.max(0,Math.min(100,(s.getTime()-yearStart)/yearDur*100));
+    const ePos=Math.max(0,Math.min(100,(e.getTime()-yearStart)/yearDur*100));
+    const width=Math.max(ePos-sPos,1);
+    const color=COLORS[pi%COLORS.length];
+    html+=`<div class="tl-row"><div class="tl-row-label"><span style="color:${color};font-size:0.7rem;">●</span><div><span>${p.name}</span><br><span class="tl-client">${p.client||''}</span></div></div><div class="tl-row-bars" style="position:relative;">`;
+    MONTHS.forEach(()=>{html+=`<div class="tl-cell"></div>`;});
+    html+=`<div class="tl-bar" style="left:${sPos}%;width:${width}%;background:${color};">${p.name}</div></div></div>`;
+  });
+  // Today line
+  const todayPos=(Date.now()-yearStart)/yearDur*100;
+  html+=`</div><div class="tl-today-line" style="left:calc(180px + ${todayPos}% * (100% - 180px) / 100);"></div>`;
+  container.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════
+// FINANCE
+// ═══════════════════════════════════════════
+function refreshFinProjDropdown(){const sel=document.getElementById('fin-proj');if(!sel)return;sel.innerHTML='<option value="">— No project —</option>';projects.filter(p=>p.active).forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;sel.appendChild(o);});}
+function saveTransactions(){ls_set('laf_transactions',transactions);}
+function addTransaction(){const desc=document.getElementById('fin-desc').value.trim();const type=document.getElementById('fin-type').value;const amount=parseFloat(document.getElementById('fin-amount').value);const currency=document.getElementById('fin-currency').value;const proj=document.getElementById('fin-proj').value;const date=document.getElementById('fin-date').value;const status=document.getElementById('fin-status').value;const notes=document.getElementById('fin-notes').value.trim();if(!desc){document.getElementById('fin-desc').focus();return;}if(!amount||amount<=0){toast('Enter a valid amount','','');return;}transactions.push({id:Date.now(),desc,type,amount,currency,project:proj,date:date||new Date().toISOString().slice(0,10),status,notes});transactions.sort((a,b)=>b.date.localeCompare(a.date));saveTransactions();document.getElementById('fin-desc').value='';document.getElementById('fin-amount').value='';document.getElementById('fin-notes').value='';renderFinance();renderDashboard();logActivity(type==='income'?'💚':'🔴',(type==='income'?'Income':'Expense')+': <strong>'+desc+'</strong> — '+fmtMoney(amount,currency));toast('✅ Transaction added',''+fmtMoney(amount,currency),'ok');}
+function cycleFinStatus(id){const t=transactions.find(t=>t.id===id);if(!t)return;const cycle={paid:'pending',pending:'overdue',overdue:'paid'};t.status=cycle[t.status]||'paid';saveTransactions();renderFinance();}
+function deleteTransaction(id){transactions=transactions.filter(t=>t.id!==id);saveTransactions();renderFinance();renderDashboard();}
+function renderFinance(){
+  const income=transactions.filter(t=>t.type==='income');
+  const expense=transactions.filter(t=>t.type==='expense');
+  const totalIn=income.reduce((s,t)=>s+t.amount,0);
+  const totalOut=expense.reduce((s,t)=>s+t.amount,0);
+  const profit=totalIn-totalOut;
+  const pending=transactions.filter(t=>t.status==='pending'||t.status==='overdue').reduce((s,t)=>s+t.amount,0);
+  document.getElementById('fin-summary').innerHTML=`
+    <div class="fin-card income"><div class="fin-lbl">Total Income</div><div class="fin-val pos">${fmtMoney(totalIn)}</div><div class="fin-sub">${income.length} transactions</div></div>
+    <div class="fin-card expense"><div class="fin-lbl">Total Expenses</div><div class="fin-val neg">${fmtMoney(totalOut)}</div><div class="fin-sub">${expense.length} transactions</div></div>
+    <div class="fin-card profit"><div class="fin-lbl">Net Profit</div><div class="fin-val ${profit>=0?'pos':'neg'}">${profit>=0?'+':''}${fmtMoney(profit)}</div><div class="fin-sub">${profit>=0?'Positive':'Negative'} balance</div></div>
+    <div class="fin-card pending"><div class="fin-lbl">Pending</div><div class="fin-val warn">${fmtMoney(pending)}</div><div class="fin-sub">awaiting payment</div></div>
+  `;
+  document.getElementById('fin-cnt').textContent=transactions.length;
+  const wrap=document.getElementById('fin-table-wrap');
+  if(!transactions.length){wrap.innerHTML='<div class="proj-empty"><span class="proj-empty-icon">💰</span><p>No transactions yet. Add your first one above!</p></div>';return;}
+  wrap.innerHTML=`<table class="fin-table"><thead><tr><th>Date</th><th>Description</th><th>Project</th><th>Type</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>${transactions.map(t=>`<tr><td style="font-size:0.78rem;color:var(--grey);">${fmtDate(t.date)}</td><td><strong>${t.desc}</strong>${t.notes?'<br><span style="font-size:0.72rem;color:var(--grey2);">'+t.notes+'</span>':''}</td><td>${t.project?'<span class="ptask-tag">📁 '+t.project+'</span>':'-'}</td><td><span class="fin-type ${t.type}">${t.type==='income'?'💚 Income':'🔴 Expense'}</span></td><td class="fin-amount ${t.type==='income'?'pos':'neg'}">${t.type==='income'?'+':'−'}${fmtMoney(t.amount,t.currency)}</td><td><button class="fin-status-pill ${t.status}" onclick="cycleFinStatus(${t.id})">${t.status==='paid'?'✅ Paid':t.status==='pending'?'⏳ Pending':'🚨 Overdue'}</button></td><td><button class="fin-del" onclick="deleteTransaction(${t.id})">✕</button></td></tr>`).join('')}</tbody></table>`;
+}
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+function doSearch(q){const box=document.getElementById('search-results');if(!q||q.length<2){box.classList.remove('open');return;}q=q.toLowerCase();let results=[];myTasks.forEach(t=>{if(t.name.toLowerCase().includes(q)||(t.project||'').toLowerCase().includes(q))results.push({type:'task',name:t.name,sub:t.project||CAT[t.cat],action:()=>showView('personal')});});projects.forEach(p=>{if(p.name.toLowerCase().includes(q)||(p.client||'').toLowerCase().includes(q))results.push({type:'project',name:p.name,sub:p.client||'',action:()=>showView('projects')});});transactions.forEach(t=>{if(t.desc.toLowerCase().includes(q)||(t.project||'').toLowerCase().includes(q))results.push({type:'finance',name:t.desc,sub:fmtMoney(t.amount,t.currency),action:()=>showView('finance')});});if(!results.length){box.innerHTML='<div class="sr-item" style="color:var(--grey2);justify-content:center;">No results found</div>';box.classList.add('open');return;}box.innerHTML=results.slice(0,8).map((r,i)=>`<div class="sr-item" onclick="searchResults[${i}].action();document.getElementById('search-results').classList.remove('open');document.getElementById('global-search').value='';"><span class="sr-type ${r.type}">${r.type}</span><span class="sr-name">${r.name}</span><span class="sr-sub">${r.sub}</span></div>`).join('');window.searchResults=results;box.classList.add('open');}
+document.addEventListener('click',e=>{const sr=document.getElementById('search-results');if(sr&&!sr.contains(e.target)&&e.target.id!=='global-search')sr.classList.remove('open');});
+
+// ═══════════════════════════════════════════
+// SHOOTING TEAM
+// ═══════════════════════════════════════════
+const ST_CATEGORIES = [
+  {id:'director',icon:'🎬',label:'Director Dep.',roles:['Director','1st A.D.']},
+  {id:'copywriter',icon:'✍️',label:'Copywriter',roles:['Writer','Storyboard']},
+  {id:'image',icon:'📷',label:'Image (Camera)',roles:['D.O.P.','Photographer','Focus Puller','Camera Assist']},
+  {id:'production',icon:'🎯',label:'Production Team',roles:['Producer','Production Coordinator','Production Manager Assist','Location Manager','Drivers']},
+  {id:'casting',icon:'🎭',label:'Casting',roles:['Cast / Extras']},
+  {id:'style',icon:'💄',label:'Style & MUA',roles:['Make Up Artist','Hair Stylist','Stylist']},
+  {id:'gaffer',icon:'💡',label:'Gaffer / Grip',roles:[]},
+  {id:'sound',icon:'🎙',label:'Sound Team',roles:[]},
+  {id:'scenography',icon:'🎨',label:'Scenography',roles:['Scenographer']},
+  {id:'food',icon:'🍽',label:'Food',roles:[]},
+  {id:'transport',icon:'🚐',label:'Transport',roles:[]},
+  {id:'post',icon:'🎞',label:'Post-Production',roles:['Editor']},
+];
+let stCurrentProjId = null;
+let stTempData = {};
+
+function stCountMembers(p){
+  if(!p.shootingTeam||typeof p.shootingTeam!=='object') return 0;
+  let c=0;
+  try{
+  ST_CATEGORIES.forEach(cat=>{
+    const data=p.shootingTeam[cat.id];
+    if(!data||typeof data!=='object') return;
+    const roles=data.roles&&typeof data.roles==='object'?data.roles:{};
+    const generic=Array.isArray(data.generic)?data.generic:[];
+    Object.values(roles).forEach(r=>{ if(r&&r.name) c++; });
+    c += generic.length;
+  });
+  }catch(e){c=0;}
+  return c;
+} // {catId: {roles:{roleName:{name,phone,notified}}, generic:[{name,phone,notified}]}}
+
+function openShootingTeam(projId){
+  const p = projects.find(p=>p.id===projId);
+  if(!p) return;
+  stCurrentProjId = projId;
+  // Load existing data or init empty
+  if(p.shootingTeam){
+    stTempData = JSON.parse(JSON.stringify(p.shootingTeam));
+  } else {
+    stTempData = {};
+  }
+  // Ensure all categories exist
+  ST_CATEGORIES.forEach(cat=>{
+    if(!stTempData[cat.id]) stTempData[cat.id] = {roles:{}, generic:[]};
+    cat.roles.forEach(r=>{
+      if(!stTempData[cat.id].roles[r]) stTempData[cat.id].roles[r] = {name:'',phone:'',notified:false};
+    });
+  });
+  const shootDate = p.projectDate ? fmtDate(p.projectDate) : 'TBD';
+  document.getElementById('st-proj-info').innerHTML = '<strong>' + p.name + '</strong>' + (p.client?' — '+p.client:'') + ' &nbsp; 📅 Shoot: ' + shootDate;
+  renderShootingTeam();
+  document.getElementById('st-modal').classList.add('open');
+}
+
+function closeShootingTeam(){
+  document.getElementById('st-modal').classList.remove('open');
+  stCurrentProjId = null;
+}
+
+function toggleStCat(catId){
+  const el = document.getElementById('st-cat-'+catId);
+  if(el) el.classList.toggle('expanded');
+}
+
+function renderShootingTeam(){
+  const body = document.getElementById('st-body');
+  let totalMembers = 0;
+  let html = '';
+  ST_CATEGORIES.forEach(cat=>{
+    const data = stTempData[cat.id] || {roles:{},generic:[]};
+    // Count filled
+    let filled = 0;
+    cat.roles.forEach(r=>{ if(data.roles[r] && data.roles[r].name) filled++; });
+    filled += (data.generic||[]).length;
+    totalMembers += filled;
+    const countCls = filled > 0 ? 'st-cat-count has' : 'st-cat-count';
+
+    html += `<div class="st-category" id="st-cat-${cat.id}">
+      <div class="st-cat-header" onclick="toggleStCat('${cat.id}')">
+        <span style="font-size:1.1rem;flex-shrink:0;">${cat.icon}</span>
+        <span class="st-cat-name">${cat.label}</span>
+        <span class="${countCls}">${filled}${cat.roles.length ? '/'+cat.roles.length : ''}</span>
+        <span class="st-cat-arrow">▸</span>
+      </div>
+      <div class="st-cat-body">`;
+
+    // Predefined roles
+    if(cat.roles.length){
+      cat.roles.forEach(r=>{
+        const rd = data.roles[r] || {name:'',phone:'',notified:false};
+        const statusIcon = rd.notified ? '✅' : (rd.name && rd.phone ? '📱' : '');
+        html += `<div class="st-role-row">
+          <span class="st-role-label">${r}</span>
+          <input class="st-role-input" placeholder="Name..." value="${rd.name||''}" onchange="stUpdateRole('${cat.id}','${r.replace(/'/g,"\\'")}','name',this.value)" />
+          <input class="st-role-input st-role-phone" placeholder="+40..." value="${rd.phone||''}" onchange="stUpdateRole('${cat.id}','${r.replace(/'/g,"\\'")}','phone',this.value)" />
+          <span class="st-role-status">${statusIcon}</span>
+        </div>`;
+      });
+    }
+
+    // Generic members (for categories with no predefined roles, or extra people)
+    (data.generic||[]).forEach((g,i)=>{
+      const statusIcon = g.notified ? '✅' : (g.name && g.phone ? '📱' : '');
+      html += `<div class="st-gm-item">
+        <span class="st-gm-name">${g.name}</span>
+        <span class="st-gm-phone">${g.phone||'—'}</span>
+        <span class="st-gm-status">${statusIcon}</span>
+        <button class="st-gm-del" onclick="stRemoveGeneric('${cat.id}',${i})">✕</button>
+      </div>`;
+    });
+
+    // Add generic row
+    html += `<div class="st-add-row">
+        <input type="text" id="st-gn-${cat.id}" placeholder="Add name..." onkeydown="if(event.key==='Enter'){event.preventDefault();stAddGeneric('${cat.id}');}" />
+        <input type="text" id="st-gp-${cat.id}" placeholder="+40..." style="width:145px;" onkeydown="if(event.key==='Enter'){event.preventDefault();stAddGeneric('${cat.id}');}" />
+        <button class="st-add-btn" onclick="stAddGeneric('${cat.id}')">+ Add</button>
+      </div>
+      </div>
+    </div>`;
+  });
+
+  body.innerHTML = html;
+  document.getElementById('st-footer-info').innerHTML = '<strong>' + totalMembers + '</strong> members added';
+}
+
+function stUpdateRole(catId, role, field, value){
+  if(!stTempData[catId]) stTempData[catId] = {roles:{},generic:[]};
+  if(!stTempData[catId].roles[role]) stTempData[catId].roles[role] = {name:'',phone:'',notified:false};
+  stTempData[catId].roles[role][field] = value.trim();
+}
+
+function stAddGeneric(catId){
+  const nameEl = document.getElementById('st-gn-'+catId);
+  const phoneEl = document.getElementById('st-gp-'+catId);
+  const name = nameEl.value.trim();
+  const phone = phoneEl.value.trim();
+  if(!name){ toast('Enter a name','',''); return; }
+  if(!stTempData[catId]) stTempData[catId] = {roles:{},generic:[]};
+  if(!stTempData[catId].generic) stTempData[catId].generic = [];
+  stTempData[catId].generic.push({name, phone, notified:false});
+  nameEl.value = ''; phoneEl.value = '';
+  renderShootingTeam();
+}
+
+function stRemoveGeneric(catId, idx){
+  if(stTempData[catId] && stTempData[catId].generic){
+    stTempData[catId].generic.splice(idx, 1);
+    renderShootingTeam();
+  }
+}
+
+async function saveShootingTeam(){
+  if(!stCurrentProjId) return;
+  const p = projects.find(p=>p.id===stCurrentProjId);
+  if(!p) return;
+  p.shootingTeam = JSON.parse(JSON.stringify(stTempData));
+  saveProjects();
+
+  // Collect new members to notify (have name + phone, not yet notified)
+  const toNotify = [];
+  const shootDate = p.projectDate ? fmtDate(p.projectDate) : 'TBD';
+  ST_CATEGORIES.forEach(cat=>{
+    const data = p.shootingTeam[cat.id];
+    if(!data) return;
+    // Roles
+    Object.entries(data.roles||{}).forEach(([role, rd])=>{
+      if(rd.name && rd.phone && !rd.notified){
+        toNotify.push({name:rd.name, phone:rd.phone, role:role, catId:cat.id, isRole:true, roleKey:role});
+      }
+    });
+    // Generic
+    (data.generic||[]).forEach((g,i)=>{
+      if(g.name && g.phone && !g.notified){
+        toNotify.push({name:g.name, phone:g.phone, role:cat.label, catId:cat.id, isRole:false, idx:i});
+      }
+    });
+  });
+
+  if(toNotify.length && CFG.workerUrl){
+    toast('📱 Sending '+toNotify.length+' WhatsApp notification'+(toNotify.length>1?'s':'')+'...','','');
+    let sent = 0;
+    for(const m of toNotify){
+      const msg = `🎬 LUCA'S ART FILM\n\nHi ${m.name}!\n\nYou are confirmed for:\n📁 Project: *${p.name}*${p.client?'\n🤝 Client: '+p.client:''}${p.projectDate?'\n📅 Shoot date: '+shootDate:''}${p.deadline?'\n⏰ Deadline: '+fmtDate(p.deadline):''}\n👤 Your role: *${m.role}*\n\n— ${ME.name}, Luca's Art Film`;
+      const ok = await sendWA(m.phone, msg);
+      if(ok){
+        sent++;
+        // Mark as notified
+        if(m.isRole){
+          p.shootingTeam[m.catId].roles[m.roleKey].notified = true;
+        } else {
+          p.shootingTeam[m.catId].generic[m.idx].notified = true;
+        }
+      }
+    }
+    saveProjects();
+    stTempData = JSON.parse(JSON.stringify(p.shootingTeam));
+    renderShootingTeam();
+    toast('✅ '+sent+'/'+toNotify.length+' notified via WhatsApp','','ok');
+  } else if(toNotify.length && !CFG.workerUrl){
+    toast('⚠️ Team saved but no Worker URL configured','Go to ⚙ Settings to enable WhatsApp','warn');
+  } else {
+    toast('✅ Shooting team saved','','ok');
+  }
+  logActivity('🎬','Updated shooting team for '+p.name+' ('+toNotify.length+' notified)');
+  renderProjects();
+}
+
+// ═══════════════════════════════════════════
+// DOCUMENTS (same templates as v10)
+// ═══════════════════════════════════════════
+const DOC_TYPES={contract:{label:'📄 Contract Prestări Servicii',prefix:'LAF-C',key:'laf_doc_contract',driveFolder:'https://drive.google.com/drive/folders/1SlghNSoMT0vN2S1L_q4z9OPkpeKn7OQd',template:(n,c,d,r,v,p)=>`CONTRACT DE PRESTARI SERVICII nr. ${n} din data de ${d||'____________'}\n\nIncheiat intre:\n\n${c||'...'}\navand cont IBAN ................................................................\ndeschis la .....................................................\navand calitatea de PRESTATOR,\n\nsi\n\nLUCA-S ART FILM SRL, cu sediul social in Str. Iancu Flondor, nr. 2L, bl. 1, et. 1, ap. 6, jud. Iasi,\ninregistrata la Registrul Comertului sub nr. J22/395/2016, CUI RO35649419,\navand cont IBAN RO27INGB0000999905694422, deschis la ING Bank,\nreprezentata legal de Radu Selaru - Administrator, denumita in continuare BENEFICIAR,\n\ncare au convenit prin prezentul Contract in urmatoarele conditii:\n${p?'\nProiect: '+p:''}${v?'\nValoare estimata: '+v:''}${r?'\nResponsabil: '+r:''}\n\n${'─'.repeat(62)}\nCAP.I. OBIECTUL CONTRACTULUI\n${'─'.repeat(62)}\n\nArt. 1. Obiectul contractului il constituie prestarea de servicii cinematografice.\n\n${'─'.repeat(62)}\nCAP.II. DURATA CONTRACTULUI\n${'─'.repeat(62)}\n\nArt. 2. Prezentul contract este valabil pe o perioada de un an.\n\n${'─'.repeat(62)}\nSEMNATURI\n${'─'.repeat(62)}\n\nPRESTATOR                                    BENEFICIAR\n${c||'________________________________'}     LUCA-S ART FILM SRL\n                                             Radu Selaru, Administrator\n\nSemnatura: _______________________           Semnatura: _______________________\n`},anexa:{label:'📎 Anexe Furnizori',prefix:'LAF-A',key:'laf_doc_anexa',driveFolder:'https://drive.google.com/drive/folders/1EUyulYBd8B6oH9xm3K8Rvli53XaRz5cf',template:(n,c,d,r,v,p)=>`ANEXA 1A din data de ${d||'____________'}\nLA CONTRACTUL nr. ${n}\n\n${'─'.repeat(62)}\nPARTILE:\n${'─'.repeat(62)}\n\nLUCA-S ART FILM SRL — BENEFICIAR\n${c||'...'} — PRESTATOR\n\nProiect: ${p||'________________________________'}\nRemuneratia: ${v||'____________'} euro + TVA.\n\nSemnatura: _______________________           Semnatura: _______________________\n`},dda:{label:'📋 Contract DDA',prefix:'LAF-DDA',key:'laf_doc_dda',driveFolder:'https://drive.google.com/drive/folders/1K6R4iD2Zszp1C27uzQkbxyX_CuGB-v71',template:(n,c,d,r,v,p)=>`CONTRACT DE PRESTATIE ARTISTICA NR. ${n} / ${d||'____________'}\n\nInterpret: ${c||'________________________________'}\nProducator: LUCA-S ART FILM SRL\n\nOpera: ${p||'________________________________'}\nRegizor: ${r||'________________________________'}\nRemuneratia neta: ${v||'____________'} lei\n\nSemnatura: _______________________           Semnatura: _______________________\n`}};
+let currentDocType=null;
+function openDocModal(type){currentDocType=type;const cfg=DOC_TYPES[type];document.getElementById('doc-modal-title').textContent=cfg.label;document.getElementById('doc-number-display').textContent=cfg.prefix;document.getElementById('doc-number-input').value='';document.getElementById('doc-number-input').placeholder='ex: '+cfg.prefix+'-001';document.getElementById('doc-date').value=new Date().toISOString().slice(0,10);document.getElementById('doc-client').value='';document.getElementById('doc-responsible').value=ME?ME.name:'';document.getElementById('doc-value').value='';const sel=document.getElementById('doc-project');sel.innerHTML='<option value="">— Alege proiect —</option>';projects.filter(p=>p.active).forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name+(p.client?' — '+p.client:'');sel.appendChild(o);});document.getElementById('doc-content').value=cfg.template('___','',new Date().toISOString().slice(0,10),ME?ME.name:'','','');document.getElementById('doc-drive-note').textContent='';document.getElementById('doc-modal').style.display='flex';['doc-client','doc-date','doc-responsible','doc-value','doc-project','doc-number-input'].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=updateDocTemplate;});}
+function updateDocTemplate(){if(!currentDocType)return;const cfg=DOC_TYPES[currentDocType];document.getElementById('doc-content').value=cfg.template(document.getElementById('doc-number-input').value,document.getElementById('doc-client').value,document.getElementById('doc-date').value,document.getElementById('doc-responsible').value,document.getElementById('doc-value').value,document.getElementById('doc-project').value);}
+function closeDocModal(){document.getElementById('doc-modal').style.display='none';currentDocType=null;}
+function saveDocToHistory(){if(!currentDocType)return;const cfg=DOC_TYPES[currentDocType];const doc={number:document.getElementById('doc-number-input').value,client:document.getElementById('doc-client').value,date:document.getElementById('doc-date').value,content:document.getElementById('doc-content').value,savedAt:new Date().toISOString()};const history=JSON.parse(localStorage.getItem(cfg.key+'_history')||'[]');history.push(doc);localStorage.setItem(cfg.key+'_history',JSON.stringify(history));document.getElementById('doc-drive-note').textContent='✅ Salvat local — '+doc.number;toast('✅ Document saved','','ok');}
+function printDoc(){const content=document.getElementById('doc-content').value;const w=window.open('','_blank','width=800,height=900');w.document.write('<!DOCTYPE html><html><head><title>Document</title><style>body{font-family:"Courier New",monospace;font-size:13px;line-height:1.7;margin:40px;color:#000;white-space:pre-wrap;}@media print{body{margin:20mm;}}</style></head><body>'+content.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</body></html>');w.document.close();setTimeout(()=>w.print(),400);}
+
+// ═══════════════════════════════════════════
+// PROJECT POPOVER
+// ═══════════════════════════════════════════
+function toggleProjPopover(){const p=document.getElementById('proj-popover');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')renderProjPopover();}
+function renderProjPopover(){const list=document.getElementById('proj-popover-list');if(!projects.length){list.innerHTML='<div style="font-size:0.78rem;color:var(--grey2);padding:8px;font-style:italic;">No projects yet.</div>';return;}list.innerHTML=projects.map(p=>`<div class="proj-pop-item ${p.active?'on':''}"><div style="flex:1;min-width:0;"><div class="proj-pop-name">${p.name}${p.client?'<span style="color:var(--grey2);font-size:0.7rem;font-weight:400;"> — '+p.client+'</span>':''}</div></div><button class="proj-pop-toggle ${p.active?'on':''}" onclick="popToggleProject(${p.id})">${p.active?'Deactivate':'Activate'}</button></div>`).join('');}
+function popToggleProject(id){const p=projects.find(p=>p.id===id);if(!p)return;p.active=!p.active;saveProjects();renderProjPopover();toast(p.active?'✅ "'+p.name+'" activated':'○ "'+p.name+'" deactivated','','');}
+function quickAddProject(){const name=document.getElementById('quick-proj-input').value.trim();if(!name)return;if(projects.find(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Project exists','','');return;}projects.push({id:Date.now(),name,client:'',deadline:'',note:'',driveLink:'',budget:0,active:true,members:[],tasks:[]});saveProjects();renderProjPopover();document.getElementById('quick-proj-input').value='';document.getElementById('fi-proj').value=name;toast('✅ "'+name+'" created','','ok');}
+document.addEventListener('click',function(e){const pop=document.getElementById('proj-popover');if(pop&&pop.style.display==='block'){if(!pop.contains(e.target)&&!e.target.classList.contains('btn-proj-manage'))pop.style.display='none';}});
+
+// ═══════════════════════════════════════════
+// DRIVE VIEW
+// ═══════════════════════════════════════════
+function renderDriveView(){document.getElementById('dsb-tasks').textContent=myTasks.length;document.getElementById('dsb-done').textContent=myTasks.filter(t=>t.status==='done').length;document.getElementById('dsb-proj').textContent=projects.filter(p=>p.active).length;const container=document.getElementById('drive-proj-links');const activeProj=projects.filter(p=>p.active);if(!activeProj.length){container.innerHTML='<div class="drive-note">No active projects.</div>';return;}container.innerHTML=activeProj.map(p=>`<div class="proj-drive-row" style="border-left-color:${p.driveLink?'var(--red)':'var(--grey3)'}"><div><div class="pdr-name">${p.name}</div><div class="pdr-client">${p.client||'No client'}</div></div>${p.driveLink?'<a class="btn-drive-sm" href="'+p.driveLink+'" target="_blank">☁️ Open Drive →</a>':'<span style="font-size:0.72rem;color:var(--grey2);font-style:italic">No Drive link</span>'}</div>`).join('');}
+
+// ═══════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════
+const CAL_BASE='https://calendar.google.com/calendar/embed?src=rlj8su7a7vgrprnljn9qe7m418%40group.calendar.google.com&ctz=Europe%2FBucharest&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&bgcolor=%23000000&color=%23D41F1F';
+let calMode='WEEK';
+function toggleCalView(){calMode=calMode==='WEEK'?'MONTH':'WEEK';document.getElementById('cal-iframe').src=CAL_BASE+'&mode='+calMode;document.getElementById('cal-toggle-btn').textContent=calMode==='WEEK'?'⊞ Month View':'⊟ Week View';}
+function openMail(){const addr=CFG.mailAddr||ME.email;if(addr)window.open('mailto:'+addr,'_blank');else window.open('https://mail.google.com','_blank');}
+
+// ═══════════════════════════════════════════
+// ASSIGN (admin)
+// ═══════════════════════════════════════════
+function openAssignModal(){const sel=document.getElementById('assign-proj');sel.innerHTML='<option value="">— Select project —</option>';projects.filter(p=>p.active).forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name+(p.client?' — '+p.client:'');sel.appendChild(o);});document.getElementById('assign-name').value='';document.getElementById('assign-phone').value='';document.getElementById('assign-msg').value='';document.getElementById('assign-status').style.display='none';document.getElementById('assign-modal').style.display='flex';}
+function closeAssignModal(){document.getElementById('assign-modal').style.display='none';}
+async function sendAssignment(){const projName=document.getElementById('assign-proj').value;const phone=document.getElementById('assign-phone').value.trim();const name=document.getElementById('assign-name').value.trim()||'Team Member';const msg=document.getElementById('assign-msg').value.trim();if(!projName){toast('Select a project','','');return;}if(!phone||!isPhone(phone)){toast('Enter a valid phone number','Include prefix e.g. +40...','');return;}if(!CFG.workerUrl){toast('Configure Worker URL first','Go to ⚙ Settings','');return;}const proj=projects.find(p=>p.name===projName);const statusEl=document.getElementById('assign-status');statusEl.style.display='none';const waMsg=`🎬 LUCA'S ART FILM\nHi ${name}! You've been assigned to project "${proj.name}" by ${ME.name}.\n${proj.client?'Client: '+proj.client+'\n':''}${proj.deadline?'Deadline: '+proj.deadline+'\n':''}${msg?'\n💬 '+msg:''}`;toast('Sending WhatsApp...','','');const ok=await sendWA(phone,waMsg);if(ok){statusEl.style.display='block';statusEl.style.borderLeftColor='var(--green)';statusEl.innerHTML='✅ WhatsApp sent to <strong>'+name+'</strong>';toast('✅ Assignment sent via WhatsApp','','ok');logActivity('📨','Assigned '+name+' to '+proj.name);}else{statusEl.style.display='block';statusEl.style.borderLeftColor='var(--red)';statusEl.innerHTML='❌ Failed. Check Twilio + Worker in ⚙ Settings.';}}
+async function sendTaskAssignment(){const taskId=document.getElementById('assign-task-modal')._taskId;const t=myTasks.find(t=>t.id===taskId);if(!t)return;const memberName=document.getElementById('at-member-name').value.trim()||'Team Member';const phone=document.getElementById('at-phone').value.trim();const msg=document.getElementById('at-msg').value.trim();const notifWA=document.getElementById('at-notif-wa').checked;const notifSMS=document.getElementById('at-notif-sms').checked;if(!phone){toast('Enter a WhatsApp phone number','','');return;}if(!CFG.workerUrl){toast('Configure Worker URL first','Go to ⚙ Settings','');return;}const statusEl=document.getElementById('at-status');statusEl.style.display='none';t.assignedName=memberName;t.assignedTo=memberName;saveTasks();render();const waMsg=`🎬 LUCA'S ART FILM\nTask assigned to you by ${ME.name}:\n\n📋 *${t.name}*${t.project?'\n📁 Project: '+t.project:''}\n📅 ${fmtDate(t.start)}${t.end?' → '+fmtDate(t.end):''}${msg?'\n\n💬 '+msg:''}`;let results=[];if(notifWA){const ok=await sendWA(phone,waMsg);results.push(ok?'✅ WhatsApp':'❌ WhatsApp');}if(notifSMS){const ok=await sendSMS(phone,waMsg.replace(/\*/g,''));results.push(ok?'✅ SMS':'❌ SMS');}if(!results.length){toast('Select WhatsApp or SMS','','');return;}statusEl.style.display='block';const allOk=results.every(r=>r.startsWith('✅'));statusEl.style.borderLeftColor=allOk?'var(--green)':'var(--orange)';statusEl.innerHTML=results.join(' &nbsp; ')+'<br><small style="color:var(--grey2)">Assigned to '+memberName+'</small>';toast(allOk?'✅ '+memberName+' notified':'⚠️ Some failed',results.join(', '),'');logActivity('👤','Assigned task "'+t.name+'" to '+memberName);}
+
+// ═══════════════════════════════════════════
+// VIEWS
+// ═══════════════════════════════════════════
+function showView(v){
+  const views=['dashboard','personal','mytasks','team','projects','project-detail','timeline','finance','drive','calendar'];
+  views.forEach(id=>{const el=document.getElementById('view-'+id);if(el)el.style.display=id===v?'block':'none';const sni=document.getElementById('sni-'+id);if(sni)sni.classList.toggle('active',id===v);});
+  // Highlight projects nav for both list and detail
+  const sniProj=document.getElementById('sni-projects');if(sniProj)sniProj.classList.toggle('active',v==='projects'||v==='project-detail');
+  if(v==='team'){renderTeam();syncFromShared().catch(e=>{});}
+  if(v==='projects')renderProjects();
+  if(v==='drive')renderDriveView();
+  if(v==='mytasks')renderMyTasks();
+  if(v==='dashboard')renderDashboard();
+  if(v==='timeline')renderTimeline();
+  if(v==='finance')renderFinance();
+  if(window.innerWidth<=768)document.getElementById('sidenav').classList.remove('mobile-open');
+}
+function toggleSidenav(){const sn=document.getElementById('sidenav');if(window.innerWidth<=768)sn.classList.toggle('mobile-open');else sn.classList.toggle('collapsed');}
+
+// ═══════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════
+function openCfg(){document.getElementById('cfg-name').value=ME.name||'';document.getElementById('cfg-phone').value=ME.phone||'';document.getElementById('cfg-sheet-url').value=CFG.sheetDbUrl||'';document.getElementById('cfg-vapid-pub').value=CFG.vapidPublicKey||'';document.getElementById('cfg-push-url').value=CFG.pushUrl||'';document.getElementById('cfg-remind').value=CFG.remind||30;document.getElementById('cfg-modal').classList.add('open');loadPushStatus();}
+function closeCfg(){document.getElementById('cfg-modal').classList.remove('open');}
+function saveCfg(){ME.name=document.getElementById('cfg-name').value.trim()||ME.name;ME.phone=document.getElementById('cfg-phone').value.trim();CFG.sheetDbUrl=document.getElementById('cfg-sheet-url').value.trim();CFG.vapidPublicKey=document.getElementById('cfg-vapid-pub').value.trim();CFG.pushUrl=document.getElementById('cfg-push-url').value.trim();CFG.remind=parseInt(document.getElementById('cfg-remind').value);const users=ls_get('laf_users')||{};users[ME.userId]=ME;ls_set('laf_users',users);ls_set('laf_session',ME);ls_set('laf_cfg_'+ME.userId,CFG);document.getElementById('tb-uname').textContent=ME.name;document.getElementById('tb-uname2').textContent=ME.name;closeCfg();toast('✅ Settings saved','','ok');}
+
+// ═══════════════════════════════════════════
+// ═══════════════════════════════════════════
+// GOOGLE SHEETS SYNC
+// ═══════════════════════════════════════════
+async function sheetPost(action, data){
+  if(!CFG.sheetDbUrl) return null;
+  return new Promise((resolve)=>{
+    try{
+      const payload=btoa(unescape(encodeURIComponent(JSON.stringify({action,...data}))));
+      const cbName='_sheetCb'+Date.now();
+      window[cbName]=function(result){resolve(result);delete window[cbName];const el=document.getElementById(cbName);if(el)el.remove();};
+      const s=document.createElement('script');
+      s.id=cbName;
+      s.src=CFG.sheetDbUrl+'?callback='+cbName+'&post='+encodeURIComponent(payload);
+      s.onerror=function(){resolve(null);delete window[cbName];s.remove();};
+      document.body.appendChild(s);
+      setTimeout(()=>{if(window[cbName]){resolve({ok:true});delete window[cbName];}if(s.parentNode)s.remove();},10000);
+    }catch(e){console.error('Sheet sync error:',e);resolve(null);}
+  });
+}
+async function sheetGet(action){
+  if(!CFG.sheetDbUrl) return null;
+  return new Promise((resolve)=>{
+    try{
+      const cbName='_sheetCb'+Date.now();
+      window[cbName]=function(result){resolve(result);delete window[cbName];const el=document.getElementById(cbName);if(el)el.remove();};
+      const s=document.createElement('script');
+      s.id=cbName;
+      s.src=CFG.sheetDbUrl+'?callback='+cbName+'&action='+action;
+      s.onerror=function(){resolve(null);delete window[cbName];s.remove();};
+      document.body.appendChild(s);
+      setTimeout(()=>{if(window[cbName]){resolve(null);delete window[cbName];}if(s.parentNode)s.remove();},10000);
+    }catch(e){console.error('Sheet read error:',e);resolve(null);}
+  });
+}
+
+async function syncToSheet(){
+  if(!CFG.sheetDbUrl){toast('Configure Sheet DB URL first','Go to ⚙ Settings','');return;}
+  toast('⬆️ Uploading to Google Sheets...','','');
+  const users=ls_get('laf_users')||{};
+  const r1=await sheetPost('saveAllProjects',{projects});
+  const r2=await sheetPost('saveAllUsers',{users:Object.values(users)});
+  if(r1&&r1.ok&&r2&&r2.ok){toast('✅ Data synced to Google Sheets',''+projects.length+' projects, '+Object.keys(users).length+' users','ok');}
+  else{toast('❌ Sync failed','Check Sheet URL and permissions','');}
+}
+
+async function syncFromSheet(){
+  if(!CFG.sheetDbUrl){toast('Configure Sheet DB URL first','Go to ⚙ Settings','');return;}
+  toast('⬇️ Loading from Google Sheets...','','');
+  const res=await sheetGet('getAll');
+  if(!res||!res.ok){toast('❌ Failed to load from Sheet','Check URL and permissions','');return;}
+  const d=res.data;
+  // Load projects
+  if(d.projects&&Array.isArray(d.projects)&&d.projects.length){
+    projects=d.projects;
+    ls_set('laf_projects',projects);
+    toast('📁 '+projects.length+' projects loaded','','ok');
+  }
+  // Load users
+  if(d.users&&Array.isArray(d.users)&&d.users.length){
+    const users={};
+    d.users.forEach(u=>{if(u.userId)users[u.userId]=u;});
+    ls_set('laf_users',users);
+    // Update current user if exists
+    if(ME&&users[ME.userId]){ME=users[ME.userId];ls_set('laf_session',ME);}
+    toast('👥 '+d.users.length+' users loaded','','ok');
+  }
+  renderProjects();renderDashboard();
+  toast('✅ Sync from Google Sheets complete','','ok');
+}
+
+// Auto-sync to sheet when saving projects (if configured)
+function autoSyncProject(proj){
+  if(!CFG.sheetDbUrl)return;
+  sheetPost('saveProject',{project:proj}).catch(e=>console.error('Auto-sync error:',e));
+}
+
+// KEYBOARD
+// ═══════════════════════════════════════════
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fi-name')addTask();if(e.key==='Escape'){closeCfg();closeNewProject();closeShootingTeam();}if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();document.getElementById('global-search').focus();}});
+
+// ═══════════════════════════════════════════
+// GLOBAL CLICK DELEGATION — bulletproof project clicks
+// ═══════════════════════════════════════════
+document.addEventListener('click',function(e){
+  // Find closest element with data-projid
+  const projEl=e.target.closest('[data-projid]');
+  if(projEl){
+    e.preventDefault();
+    e.stopPropagation();
+    const id=parseInt(projEl.getAttribute('data-projid'));
+    if(id && typeof openProjectDetail==='function'){
+      try{ openProjectDetail(id); }catch(err){ console.error('openProjectDetail error:',err); alert('Error opening project: '+err.message); }
+    }
+    return;
+  }
+});
+
+// ═══════════════════════════════════════════
+// PWA — SERVICE WORKER & PUSH NOTIFICATIONS
+// ═══════════════════════════════════════════
+let swRegistration=null;
+
+async function initPWA(){
+  if('serviceWorker' in navigator){
+    try{
+      swRegistration=await navigator.serviceWorker.register('/sw.js');
+      console.log('SW registered');
+    }catch(e){console.log('SW registration failed:',e);}
+  }
+}
+
+async function requestNotifPermission(){
+  if(!('Notification' in window))return false;
+  if(Notification.permission==='granted')return true;
+  const result=await Notification.requestPermission();
+  return result==='granted';
+}
+
+function notifyPush(title,body,tag){
+  if(Notification.permission!=='granted')return;
+  try{
+    if(swRegistration&&swRegistration.active){
+      swRegistration.active.postMessage({type:'SHOW_NOTIFICATION',title:'🎬 '+title,body:body,tag:tag||'laf-'+Date.now()});
+    }else{
+      new Notification('🎬 '+title,{body:body,icon:'https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI',tag:tag||'laf-'+Date.now()});
+    }
+  }catch(e){console.log('Notification error:',e);}
+}
+
+function loadPushStatus(){
+  const sub = ls_get('laf_push_sub');
+  if(!sub){
+    updatePushStatus('Not subscribed. Click Subscribe to enable push notifications.', false);
+    return;
+  }
+  updatePushStatus('Subscribed — ready to receive pushes.', true);
+}
+
+function updatePushStatus(msg,ok){
+  const el=document.getElementById('push-status');
+  if(!el) return;
+  el.textContent=msg;
+  el.style.color=ok? 'var(--green)' : 'var(--orange)';
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+async function subscribeWebPush(){
+  if(!('serviceWorker' in navigator)){
+    updatePushStatus('Service Worker not supported in this browser.', false);
+    return;
+  }
+  if(!CFG.vapidPublicKey){
+    updatePushStatus('Add your VAPID public key in Settings.', false);
+    return;
+  }
+  if(!CFG.pushUrl){
+    updatePushStatus('Add your Push Server URL in Settings.', false);
+    return;
+  }
+  try{
+    const perm = await requestNotifPermission();
+    if(!perm){updatePushStatus('Notification permission denied.', false);return;}
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(CFG.vapidPublicKey)
+    });
+    ls_set('laf_push_sub',sub);
+    updatePushStatus('Subscribed! Sending subscription to server…', true);
+    await fetch(CFG.pushUrl.replace(/\/+$/,'')+'/subscribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({userId:ME.userId,subscription:sub})
+    });
+    updatePushStatus('✅ Push subscription saved on server.', true);
+  }catch(err){console.error('subscribeWebPush',err);updatePushStatus('Subscription failed: '+err.message, false);}  
+}
+
+async function sendTestPush(){
+  if(!CFG.pushUrl){updatePushStatus('Push Server URL is missing.', false);return;}
+  if(!ME || !ME.userId){updatePushStatus('You must be logged in to send test push.', false);return;}
+  updatePushStatus('Sending test push…', true);
+  try{
+    const res = await fetch(CFG.pushUrl.replace(/\/+$/,'')+'/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:ME.userId,title:'Test notification',body:'This is a test from Luca\'s Art Film.',tag:'test-'+Date.now()})});
+    if(!res.ok){throw new Error('Server responded '+res.status);}
+    updatePushStatus('✅ Test push sent. Check your device.', true);
+  }catch(err){console.error('sendTestPush',err);updatePushStatus('Failed to send test push: '+err.message,false);}  
+}
+
+// Init PWA on load
+initPWA();
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+(function(){
+  try{
+    const s=ls_get('laf_session');
+    if(s&&s.userId){ME=s;startApp();}
+  }catch(err){
+    console.error('Init error:',err);
+  }
+})();
+</script>
+</body>
+</html>

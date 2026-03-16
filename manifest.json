@@ -1,0 +1,24 @@
+{
+  "name": "Luca's Art Film Workspace",
+  "short_name": "LAF Workspace",
+  "description": "Film production workspace — projects, teams, schedules",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d41f1f",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://drive.google.com/uc?export=view&id=1QGlVuT3QVvg07nZJIPB1fBKj7W0psYvI",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
